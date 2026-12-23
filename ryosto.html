@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tapaninpäivän ryöstötanssit – Jutila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f6;--paper:#fff;--ink:#12202f;--muted:#5a6b7c;--line:#d3dce5;--soft:#f5f7fa;
+  --accent:#c8102e;--accent-ink:#fff;--gold:#b7861b;--ok:#17803d;--okbg:#e3f5e9;--warn:#a15c00;--warnbg:#fff3dc;
+  --focus:#1f6feb;--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d151e;--paper:#15212d;--ink:#e6edf4;--muted:#93a4b5;--line:#26384a;--soft:#1b2936;
+  --accent:#ff4d5e;--accent-ink:#1a0508;--gold:#e6b44a;--ok:#4cc47a;--okbg:#12331f;--warn:#f0b35a;--warnbg:#3a2a10;--focus:#6aa8ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);
+  padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 70px max(14px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:16px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:1.3rem;text-transform:uppercase;display:flex;align-items:baseline;gap:10px}
+h2 small{font:600 .72rem var(--body);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+a{color:var(--focus)}
+.back{font-size:.85rem;text-decoration:none;color:var(--muted)}
+.card:empty{display:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;min-width:0}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:10px;padding:22px 18px 18px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(200,16,46,.55),transparent 55%),linear-gradient(160deg,#0b1724,#13263a 60%,#1d1020);
+  display:grid;gap:10px}
+.hero .eye{font:700 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:#ffb3bd}
+.hero h1{font-size:2.4rem;line-height:1;text-transform:uppercase}
+.hero h1 span{color:#ff4d5e}
+.hero .when{color:#cbd5e1;font-size:.95rem}
+.phase{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);width:max-content}
+.phase i{width:9px;height:9px;border-radius:50%;background:#94a3b8}
+.phase.live i{background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.7);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+@media(prefers-reduced-motion:reduce){.phase.live i{animation:none}}
+.count{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.count .l{width:100%;font-size:.8rem;color:#cbd5e1}
+.count b{font:800 2.2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.count small{color:#94a3b8;margin-right:6px}
+/* listat */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);min-width:0}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;color:var(--muted);font-size:.76rem;white-space:normal}
+.pt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.row.me{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.row.cur{background:var(--warnbg);border-color:var(--warn)}
+.row.dim{opacity:.55}
+.ord{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font:800 .95rem var(--display);background:var(--line);color:var(--ink)}
+.row.done .ord{background:var(--ok);color:#fff}
+.tag{display:inline-block;font:700 .66rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;
+  background:var(--line);color:var(--ink);white-space:nowrap}
+body:not([data-view=admin]) #viewAdmin,body[data-view=admin] #viewMain{display:none}
+.view{display:grid;gap:16px}
+.view.in-l{animation:inL .25s ease}.view.in-r{animation:inR .25s ease}
+@keyframes inL{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inR{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.in-l,.view.in-r{animation:none}}
+.vtabs{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.vtabs button{border:0;border-radius:999px;padding:8px;font:800 .95rem var(--display);text-transform:uppercase;letter-spacing:.05em;background:transparent;color:var(--muted)}
+.vtabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.vcnt{display:inline-block;margin-left:6px;min-width:18px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:800 .75rem var(--body)}
+.vhint{text-align:center;font-size:.8rem;color:var(--muted)}
+.cp-rows li button{justify-self:start;padding:6px 10px;font-size:.84rem}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;max-width:min(92vw,520px);padding:12px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s ease;background:var(--ok);color:#fff;pointer-events:none}
+.toast.err{background:var(--accent);color:var(--accent-ink)}
+.toast.on{transform:translate(-50%,0)}
+.dlg{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,15,25,.55)}
+.dlg[hidden]{display:none!important}
+.dlg-box{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:12px;padding:18px;display:grid;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dlg-box p{margin:0;font-weight:700;font-size:1.05rem}
+.dlg-box .btns button{flex:1;padding:12px}
+body.dlg-open{overflow:hidden}
+.ov-h span{font:600 .72rem var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+.mx{display:grid;grid-template-columns:minmax(64px,auto) repeat(var(--n),minmax(0,1fr)) auto;gap:3px;align-items:center}
+.mx-l{display:grid;line-height:1.1;padding-right:4px}.mx-l b{font-size:.8rem}.mx-l span{font-size:.64rem;color:var(--muted)}
+.mx-num{font:700 .6rem var(--body);text-align:center;color:var(--muted)}.mx-num.now{color:var(--accent)}
+.mx i{display:block;height:18px;border-radius:3px}
+.mx-ok{background:var(--ok)}.mx-run{background:#f2c94c}.mx-hot{background:var(--accent);animation:pulse2 .9s infinite}.mx-no{background:var(--line)}
+.mx-skip{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
+.mx-c{display:grid;justify-items:end;font-size:.72rem;padding-left:4px;white-space:nowrap}.mx-c span{color:#b45309;font-size:.64rem}
+.mx-leg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.7rem;color:var(--muted)}
+.mx-leg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:3px}
+.mx-span{grid-column:span var(--n);padding:4px 8px;border-radius:4px;font:700 .74rem var(--body);min-height:18px}
+.mx-span.mx-ok,.mx-span.mx-hot{color:#fff}.mx-span.mx-no{color:var(--muted)}
+.mx-open{font-size:.78rem;padding:6px 8px;border-radius:6px;background:#fef9c3;color:#78350f}
+@media(prefers-color-scheme:dark){.mx-open{background:#2e2610;color:#fcd34d}}
+.fr{display:grid;gap:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:.82rem}
+.fr>div{display:flex;gap:8px;flex-wrap:wrap}.fr span{min-width:70px;color:var(--muted)}
+.fr.hot{border-color:var(--accent);background:#fde8eb}.fr.run{border-color:var(--warn);background:var(--warnbg)}
+@media(prefers-color-scheme:dark){.fr.hot{background:#3b1418}}
+.fr-w{display:block!important;font-size:.8rem}
+.ov{display:grid;gap:8px;padding:12px;border-radius:10px;background:var(--paper);border:2px solid var(--ink)}
+.ov-h{font:800 1.1rem var(--display);text-transform:uppercase;letter-spacing:.03em}
+.ov-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 8px;border-radius:6px;border-left:4px solid var(--line);background:var(--soft)}
+.ov-r.ok{border-left-color:var(--ok)}.ov-r.run{border-left-color:var(--warn)}.ov-r.hot{border-left-color:var(--accent);background:#fde8eb}
+@media(prefers-color-scheme:dark){.ov-r.hot{background:#3b1418}}
+.ov-l{display:grid;min-width:0}.ov-l b{font-size:.9rem}.ov-l span{font-size:.72rem;color:var(--muted)}
+.ov-b{display:grid;gap:3px}.ov-n{display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.ov-c{font:700 .66rem var(--body);text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:999px;background:var(--line);color:var(--muted)}
+.ov-r.ok .ov-c{background:var(--ok);color:#fff}.ov-r.run .ov-c{background:#fde68a;color:#78350f}.ov-r.hot .ov-c{background:var(--accent);color:var(--accent-ink)}
+.ov-r.ok .prog i{background:var(--ok)}.ov-r.run .prog i{background:var(--warn)}.ov-r.hot .prog i{background:var(--accent)}
+.ov-t{grid-column:1/-1;font-size:.76rem;color:var(--muted)}
+.cp{display:grid;gap:8px;padding:12px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.cp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 1rem var(--display);text-transform:uppercase}
+.cp-h span{font:800 1.05rem var(--display);color:var(--accent)}
+.cp-meta{font-size:.82rem;color:var(--muted)}
+.cp-strip{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
+.cp-strip i{height:14px;border-radius:3px;background:var(--line)}
+.cp-strip i.done{background:var(--ok)}.cp-strip i.skip{background:#94a3b8}.cp-strip i.cur{background:var(--warn);animation:pulse2 1.2s infinite}.cp-strip i.late{background:var(--accent);animation:pulse2 .8s infinite}
+@keyframes pulse2{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.cp-strip i{animation:none!important}}
+.cp-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cp-list li{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cp-list li.todo{color:var(--muted)}
+.cp-n{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .78rem var(--body);background:var(--line);color:var(--ink)}
+.cp-list li.done .cp-n{background:var(--ok);color:#fff}.cp-list li.skip .cp-n{background:#94a3b8;color:#fff}
+.cp-list li.cur{background:var(--warnbg)}.cp-list li.cur .cp-n{background:var(--warn);color:#fff}
+.cp-list li.late{background:#fde8eb}.cp-list li.late .cp-n{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.cp-list li.late{background:#3b1418}}
+.cp-act{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cp-act button{padding:9px 6px;font-size:.86rem}
+.cp-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cp-kpi div{display:grid;gap:2px;padding:8px;border-radius:6px;background:var(--paper);border:1px solid var(--line);text-align:center}
+.cp-kpi b{font:800 1.3rem var(--display)}.cp-kpi span{font-size:.72rem;color:var(--muted)}
+.cp-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:460px;overflow:auto}
+.cp-rows li{display:grid;gap:4px;padding:8px;border-radius:6px;background:var(--paper);border:1px solid var(--line);font-size:.88rem}
+.cp-r1{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.cp-k{font:800 .74rem var(--body);color:var(--muted)}
+.cp-st{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.cp-st span{text-align:center;font:700 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;padding:4px 2px;border-radius:4px;background:var(--line);color:var(--muted)}
+.cp-st span.done{background:var(--ok);color:#fff}.cp-st span.cur{background:#fde68a;color:#78350f}
+.as-todos{display:grid;gap:8px}
+.as{display:grid;gap:12px;padding:12px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+@media(min-width:640px){.as{grid-template-columns:1fr 1fr}}
+.as-col{display:grid;gap:8px;align-content:start}
+.as-h{display:flex;justify-content:space-between;align-items:center;font:800 1rem var(--display);text-transform:uppercase}
+.as-cnt{font:700 .74rem var(--body);padding:3px 9px;border-radius:999px;background:#fde68a;color:#78350f}
+.as-cnt.ok{background:var(--okbg);color:var(--ok)}.as-cnt.hot{background:var(--accent);color:var(--accent-ink)}
+.as-row{display:grid;gap:3px}.as-t{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}.as-t b{white-space:nowrap}
+.as-open{color:#b45309;font-weight:700;font-size:.76rem}
+.as-todo{display:grid;gap:6px;padding:10px;border-radius:6px;border:2px solid var(--accent);background:var(--paper)}
+.as-todo span{font-size:.84rem;color:var(--muted)}
+.admin-alert{position:sticky;top:54px;z-index:20;padding:10px 12px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.admin-alert .linkbtn{color:inherit;font-weight:700}
+.resp{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--line);border:1px solid var(--line);color:var(--muted);font-size:.84rem;white-space:normal}
+.resp.mine{background:#fde68a;border-color:#d97706;color:#78350f}
+.espn .row.mine-resp{background:#fef9c3;border-color:#d97706;box-shadow:inset 4px 0 0 #d97706}
+.espn .row .tag.wait{background:var(--line);color:var(--muted);border-color:var(--line)}
+.espn .row.mine-resp .tag.wait{background:#fde68a;color:#78350f;border-color:#d97706}
+@media(prefers-color-scheme:dark){.resp.mine,.espn .row.mine-resp .tag.wait{background:#4a3a0a;color:#fcd34d;border-color:#b7791f}.espn .row.mine-resp{background:#2e2610;border-color:#b7791f;box-shadow:inset 4px 0 0 #b7791f}}
+.inj{display:inline-block;font:800 .64rem var(--body);letter-spacing:.04em;padding:2px 5px;border-radius:4px;vertical-align:1px;color:#fff;background:#b91c1c}
+.inj-DTD{background:#d97706}.inj-SUSP{background:#475569}
+.tag.ok{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.tag.wait{background:#fde68a;color:#78350f;border:1px solid #d97706}
+@media(prefers-color-scheme:dark){.tag.wait{background:#4a3a0a;color:#fcd34d;border-color:#b7791f}}
+.pbadge,.mbadge{flex:none;display:inline-flex;align-items:center;gap:3px;font:700 .7rem var(--body);padding:2px 8px;border-radius:999px;white-space:nowrap;margin:2px 6px 2px 0;vertical-align:middle}
+.pbadge{background:var(--ok);color:#fff}
+.mbadge{background:var(--line);color:var(--ink)}
+.row.prot{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok);background:var(--okbg)}
+details.tm .row.prot{background:var(--okbg)}
+.row.mvd{opacity:.75}
+.tag.g{background:#dbeafe;color:#1e3a8a}.tag.d{background:#ede9fe;color:#4c1d95}
+@media(prefers-color-scheme:dark){.tag.g{background:#1e3a5f;color:#bfdbfe}.tag.d{background:#33245a;color:#ddd6fe}}
+.badge{font-size:.85rem}
+.st{flex:none;font:700 .74rem var(--body);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.st.wait{background:transparent;color:var(--muted);border:1px dashed var(--muted)}
+.sprog{display:grid;gap:6px;padding:10px 12px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.sprog-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem}.sprog-t span{color:var(--muted);font-size:.82rem}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.ph{flex:none;position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#475569;color:#f1f5f9;
+  display:inline-flex;align-items:center;justify-content:center;font:800 .66rem var(--body)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;background:#cbd5e1}
+/* lomakkeet */
+input[type=text],input[type=password],input[type=tel]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%}
+.pin{font:800 1.6rem var(--display);letter-spacing:.4em;text-align:center;max-width:150px}
+button{font:600 .95rem var(--body);border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.big{font:800 1.15rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,label.pick:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+label.pick{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);cursor:pointer;min-width:0}
+label.pick input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+label.pick.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--soft))}
+label.pick.off{opacity:.45;cursor:not-allowed}
+.msg{padding:10px 12px;border-radius:6px;background:var(--soft);border:1px solid var(--line);font-size:.92rem}
+.msg.ok{background:var(--okbg);border-color:var(--ok)}.msg.err{background:#fde8eb;border-color:var(--accent);color:#7a0919}
+@media(prefers-color-scheme:dark){.msg.err{background:#3b1418;color:#ffc2c9}}
+.msg.warn{background:var(--warnbg);border-color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;padding:6px 12px;font-size:.88rem}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step{font:700 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+body.focus2 .hero,body.focus2 #testi,body.focus2 #preview,body.focus2 #viewMain>:not(#journey):not(.ftog){display:none!important}
+body.focus2 #journey{border:2px solid var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 18%,transparent)}
+body.focus #me,body.focus #journey,body.focus #protect,body.focus #espn,body.focus #feed,body.focus #order,body.focus #teams,body.focus .rules,body.focus #preview{display:none!important}
+.bigstep{display:flex;align-items:center;gap:10px;font:800 1.35rem/1.15 var(--display);text-transform:uppercase}
+.bigstep span{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.95rem}
+.bigstep.warnstep span{background:var(--warn);color:#fff}
+.pickbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:6px;font-weight:400}
+.pickbtn:hover{border-color:var(--accent)}
+.chosen{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;border:2px solid var(--accent);background:var(--soft);flex-wrap:wrap}
+.chosen>.muted{width:100%}
+.linkbtn{background:none;border:0;color:var(--focus);text-decoration:underline;padding:6px 8px;font-size:.88rem}
+button.rob{font-size:1.6rem;padding:16px}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:6px;font-size:1rem}
+.teams-pick{display:grid;gap:10px}
+.tp{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.tp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:1rem}
+.tp .linkbtn{justify-self:start;padding:2px 0}
+.sp-wrap{display:grid;gap:16px}
+@media(min-width:640px){.sp-wrap{grid-template-columns:1fr 1fr}}
+.sp-h{font:800 1.05rem var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;display:flex;justify-content:space-between}
+.sp-h span{font:700 .8rem var(--body);color:var(--muted)}
+.sp-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sp{position:relative;display:flex;gap:10px;padding:0 0 14px}
+.sp:not(:last-child)::before{content:'';position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.sp.done:not(:last-child)::before{background:var(--ok)}
+.sp-n{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .9rem var(--body);
+  border:2px solid var(--line);background:var(--paper);color:var(--muted);z-index:1}
+.sp.done .sp-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.sp.cur .sp-n{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.sp-b{min-width:0;padding-top:3px}
+.sp.done .sp-b b{color:var(--ok)}
+.sp.todo .sp-b{color:var(--muted)}
+.sp.cur .sp-b{background:var(--soft);border:1px solid var(--accent);border-radius:6px;padding:8px 10px;flex:1}
+.sp-t{font-size:.88rem;margin-top:2px}
+#saveProt.ready{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.28);animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#saveProt.ready{animation:none}}
+.deal{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:12px;border-radius:8px;border:2px dashed var(--accent)}
+.deal .s{min-width:0}.deal .s b{display:block;overflow:hidden;text-overflow:ellipsis}.deal .arrow{font:800 1.6rem var(--display);color:var(--accent)}
+details.tm{border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+details.tm summary{cursor:pointer;padding:9px 12px;display:flex;gap:8px;align-items:center;list-style:none}
+details.tm summary::-webkit-details-marker{display:none}
+details.tm summary .nm{flex:1;min-width:0;font-weight:600}
+details.tm .list{padding:0 8px 8px}
+details.tm .row{background:var(--paper)}
+.feed .row{align-items:flex-start}
+.feed .nm{white-space:normal}
+.espn .row{align-items:flex-start}
+.espn input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:3px}
+.admin{border:2px solid var(--gold)}
+.admin h2 small{color:var(--gold)}
+.rules ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.rules summary{cursor:pointer;font:700 1.15rem var(--display);text-transform:uppercase}
+footer{text-align:center;font-size:.8rem;color:var(--muted)}
+footer button{font-size:.8rem;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./#etusivu">← Jutilan kiakkokoulu</a>
+
+  <header class="hero">
+    <div class="eye">Jutilan kiakkokoulu · 26.12.2026</div>
+    <h1>Tapaninpäivän <span>ryöstötanssit</span></h1>
+    <div class="when">Suojaukset klo 20.00 mennessä · Ryöstö alkaa klo 21.30</div>
+    <div class="phase" id="phase"><i></i><span>Ladataan…</span></div>
+    <div class="count" id="count" hidden></div>
+  </header>
+
+  <div class="admin-alert" id="adminAlert" hidden></div>
+  <div class="msg warn" id="testi" hidden><b>TESTITILA.</b> Tämä sivu näkyy vain tämän linkin tunteville. Voit testata minä tahansa joukkueena sen PIN-koodilla. Testin jälkeen admin nollaa tilan.</div>
+  <div class="msg warn" id="preview" hidden>Esikatselu: taustapalvelua ei ole vielä kytketty. Sivu näyttää järjestyksen ja rosterit, mutta suojauksia ja ryöstöjä ei voi vielä tehdä.</div>
+  <div class="msg err" id="neterr" hidden></div>
+
+  <nav class="vtabs" id="vtabs" hidden><button type="button" data-view="main">Ryöstö</button><button type="button" data-view="admin">Admin<span id="vtabCnt"></span></button></nav>
+  <div class="vhint" id="vhint" hidden>Pyyhkäise vasemmalle: admin-näkymä · oikealle: takaisin ryöstösivulle</div>
+  <div id="viewMain" class="view">
+  <section class="card" id="me"></section>
+  <section class="card" id="journey" hidden></section>
+  <div class="ftog" style="text-align:center"><button type="button" class="linkbtn" id="focusToggle" hidden></button></div>
+  <section class="card" id="protect" hidden></section>
+  <section class="card" id="turn" hidden></section>
+
+  <section class="card admin" id="admin" hidden></section>
+  <section class="card" id="espn" hidden></section>
+  <section class="card" id="feed" hidden></section>
+  <section class="card" id="order"></section>
+  <section class="card" id="teams"></section>
+
+  <section class="card rules">
+    <details id="rulesBox">
+      <summary>Säännöt</summary>
+      <ol>
+        <li>Jokainen joukkue ryöstää yhden pelaajan toisesta joukkueesta ja antaa tilalle yhden pelaajan omasta rosteristaan. <b>Ryöstäminen on pakollista.</b></li>
+        <li>Ryöstöjärjestys määräytyy 24.12. voimassa olevan sarjataulukon mukaan (viimeiset pelit 22.12., järjestys lukittuu 23.12. aamulla): viimeinen aloittaa, sarjakärki ryöstää viimeisenä.</li>
+        <li>Jokaisesta joukkueesta voi ryöstää vain yhden pelaajan. Kun joukkueelta on ryöstetty, siltä ei voi enää ryöstää.</li>
+        <li>Sarjataulukon neljä viimeistä suojaavat kaksi pelaajaa, muut yhden. Suojattua pelaajaa ei voi ryöstää, mutta sen saa itse antaa vaihdossa.</li>
+        <li>Suojaukset ilmoitetaan tällä sivulla 26.12. klo 20.00 mennessä. Tallennettu suojaus näkyy kaikille heti, ja sitä voi muuttaa takarajaan asti. Jos joukkue ei ilmoita suojausta, suojataan sillä hetkellä eniten fantasiapisteitä kerännyt pelaaja. Suojattuja pelaajia ei saa ilmoittamisen jälkeen treidata eikä vaihtaa.</li>
+        <li>Maalivahdin tilalle annetaan maalivahti. Kenttäpelaajan (hyökkääjä tai puolustaja) tilalle annetaan kenttäpelaaja – hyökkääjä voi vaihtua puolustajaan ja päinvastoin.</li>
+        <li>Ryöstössä siirtynyttä pelaajaa ei voi ryöstää eikä luovuttaa uudelleen.</li>
+        <li>Ryöstö alkaa 26.12. klo 21.30. Valinta-aikaa on 10 minuuttia. Jos aika loppuu, admin voi tehdä valinnan: ryöstetään eniten fantasiapisteitä kerännyt tarjolla oleva pelaaja ja annetaan vähiten pisteitä kerännyt sopiva oma pelaaja. Ryöstö jatkuu seuraavalle heti, kun ryöstö on ilmoitettu.</li>
+        <li>Ryöstöön osallistutaan valitsemalla oma joukkue Jutila-sivuston etusivulla ja kirjautumalla tälle sivulle joukkueen 3-numeroisella PIN-koodilla.</li>
+        <li>Ryöstön jälkeen ryöstäjä kirjaa ilmoittamansa vaihdon ESPN-sovellukseen (vaihtoehdotus kohdejoukkueelle: annettava pelaaja ⇄ ryöstetty pelaaja) ja kuittaa sen tällä sivulla. Tämä tehdään ryöstön rinnalla – vuoro on jo siirtynyt seuraavalle. Admin voi tarvittaessa kuitata puolesta.</li>
+        <li>Kohdejoukkue hyväksyy saapuneen vaihtoehdotuksen ESPN:ssä ja kuittaa hyväksynnän tällä sivulla (ei pysäytä vuoroja). Admin voi kuitata puolesta.</li>
+        <li>Ryöstön jälkeen admin laittaa hyväksytyt vaihdot voimaan ESPN:ssä, jolloin pelaajasiirrot toteutuvat.</li>
+      </ol>
+    </details>
+  </section>
+
+  </div>
+  <div id="viewAdmin" class="view"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="dlg" id="dlg" hidden><div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlgText"><p id="dlgText"></p><div class="btns"><button type="button" class="primary" id="dlgYes">Kyllä</button><button type="button" id="dlgNo">Peru</button></div></div></div>
+  <footer><button type="button" id="adminBtn">Admin</button></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbxdetTFyek9dzMf41JvOxMfpH_1iM_1dDGBvs9bgR_ZysK-CdGJvKIrF5EIezbaMVc/exec';
+/* __GAS__ = sivu ladattu Apps Scriptin omasta osoitteesta (testitila): kutsut google.script.run-rajapinnalla */
+var GAS=API==='__GAS__';
+var LIVE=GAS||/^(https:\/\/|http:\/\/localhost[:/])/.test(API);
+/* sivu odottaa vähintään tätä taustapalvelun versiota (Code.gs: PALVELU_VERSIO) */
+var VAADITTU_VERSIO=20261219;
+var TEAM_KEY='juti-team', PIN_KEY='juti-ryosto-pin', ADMIN_KEY='juti-ryosto-admin';
+var HEAD='https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/{id}.png&w=64&h=64&scale=crop&cquality=60';
+var D=null, S=null, skew=0, busy=false, pollT=null, tickT=null;
+var me={tid:null,pin:null}, adminPw=null;
+var ui={victim:null,take:null,give:null,confirm:false,forAdmin:false,protect:null,msg:{},adminForm:false,ask:null,openT:{},showAll:false};
+
+/* ---------- apurit ---------- */
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function ls(k,v){try{if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){return null;}}
+function ss(k,v){try{if(v===undefined) return sessionStorage.getItem(k); if(v===null) sessionStorage.removeItem(k); else sessionStorage.setItem(k,v);}catch(e){return null;}}
+function fmt(n){return Math.round(n).toLocaleString('fi-FI');}
+function now(){return Date.now()+skew;}
+function hm(iso){var d=new Date(iso); return d.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});}
+function pad(n){return (n<10?'0':'')+n;}
+function team(id){for(var i=0;i<D.teams.length;i++) if(D.teams[i].id===id) return D.teams[i]; return null;}
+function tn(id){var t=team(id); return t?t.n:'?';}
+var PL={};
+function indexPlayers(){PL={}; D.players.forEach(function(p){PL[p.id]=p;});}
+function ph(p){var w=String(p.n).split(/[\s-]+/).filter(Boolean), ini=w.length?(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase():'?';
+  return "<span class='ph' aria-hidden='true'>"+esc(ini)+"<img src='"+HEAD.replace('{id}',p.id)+"' alt='' loading='lazy' referrerpolicy='no-referrer' onerror='this.remove()'></span>";}
+function pos(p){return "<span class='tag"+(p.g==='G'?' g':p.g==='D'?' d':'')+"'>"+esc(p.pos)+"</span>";}
+/* loukkaantumisstatus ESPN:stä datan hakuhetkellä */
+var INJ_T={IR:'Injury Reserve – loukkaantumislistalla',OUT:'Out – ei pelaa',DTD:'Day-to-day – pelaaminen epävarmaa',SUSP:'Pelikiellossa'};
+function inj(p){return p.st?" <span class='inj inj-"+esc(p.st)+"' title='"+esc(INJ_T[p.st]||p.st)+"'>"+esc(p.st)+"</span>":'';}
+function plabel(p,extra){return ph(p)+"<span class='nm'>"+esc(p.n)+" "+pos(p)+inj(p)+"<small>"+esc(p.nhl||'')+(extra?' · '+extra:'')+"</small></span><span class='pt'>"+fmt(p.p)+" p</span>";}
+/* kirjautunut = palvelu tunnisti valitun joukkueen (PIN tai testin PIN_POIS) */
+function authed(){return !!(S&&S.oma&&S.oma.tid===me.tid);}
+function order(){return D.teams.slice().sort(function(a,b){return a.ord-b.ord;}).map(function(t){return t.id;});}
+function phase(){if(S) return S.vaihe; if(!D) return 'lataus';
+  var t=now(), dl=Date.parse(D.times.suojaus), al=Date.parse(D.times.alku);
+  return t>=al?'ryosto':t>=dl?'julkaistu':D.order_final?'suojaus':'odotus';}
+
+/* nykyiset rosterit: data + tehdyt ryöstöt */
+function state(){
+  var owner={}, moved={}, robbed={}, robbedBy={}, did={};
+  D.players.forEach(function(p){owner[p.id]=p.t;});
+  ((S&&S.picks)||[]).forEach(function(k){did[k.robber]=k; if(k.skip) return;
+    owner[k.take]=k.robber; owner[k.give]=k.victim; moved[k.take]=1; moved[k.give]=1; robbed[k.victim]=k; robbedBy[k.robber]=k;});
+  var prot={}, autoP={};
+  var SJ=S&&(S.suojaukset||S.suojNyt);  /* lukitut tai (ennen takarajaa) tähän mennessä tallennetut suojaukset */
+  if(SJ) Object.keys(SJ).forEach(function(t){SJ[t].ids.forEach(function(id){prot[id]=+t;});
+    (SJ[t].auto||[]).forEach(function(id){autoP[id]=1;});});
+  return {owner:owner,moved:moved,robbed:robbed,did:did,prot:prot,autoP:autoP};
+}
+function rosterOf(st,tid){return D.players.filter(function(p){return st.owner[p.id]===tid;}).sort(function(a,b){return b.p-a.p||(a.n<b.n?-1:1);});}
+
+/* ---------- taustapalvelu ---------- */
+function api(body){
+  if(me.tid&&(me.pin||(S&&S.pinPois))&&!body.tid){body.tid=me.tid; body.pin=me.pin||'';}
+  if(adminPw&&!body.admin) body.admin=adminPw;
+  if(GAS) return new Promise(function(res,rej){google.script.run.withSuccessHandler(res).withFailureHandler(rej).rpc(body);});
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json();});
+}
+function applyState(s){
+  if(!s||!s.ok) return false;
+  skew=Date.parse(s.nyt)-Date.now();
+  var needData=!D||D.v!==s.dataV;
+  S=s;
+  return needData;
+}
+function loadData(){
+  if(!LIVE) return fetch('ryosto.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){D=d; indexPlayers();});
+  return api({a:'data'}).then(function(r){if(!r.ok) throw new Error(r.virhe); D=r.data; indexPlayers();});
+}
+function refresh(){
+  if(!LIVE){render(); return Promise.resolve();}
+  return api({a:'tila'}).then(function(s){
+    if(!s.ok) throw new Error(s.virhe||'Virhe');
+    var need=applyState(s);
+    if(adminPw&&!s.admin){adminPw=null; ss(ADMIN_KEY,null);}
+    if(me.pin&&!s.oma&&!s.pinPois){/* PIN ei enää kelpaa */ me.pin=null; ls(PIN_KEY,null);}
+    if(s.pinPois&&me.tid&&!s.oma&&!refresh.again){refresh.again=true; return refresh().then(function(){refresh.again=false;});}
+    $('neterr').hidden=true;
+    return need?loadData():null;
+  }).then(render).catch(function(e){$('neterr').hidden=false; $('neterr').textContent='Yhteysvirhe: '+(e.message||e)+' – yritetään uudelleen.'; if(D) render();});
+}
+function schedule(){
+  clearTimeout(pollT);
+  var ph=phase(), vis=document.visibilityState!=='hidden';
+  var ms=ph==='ryosto'?(vis?4000:15000):ph==='valmis'?60000:(vis?20000:60000);
+  pollT=setTimeout(function(){refresh().then(schedule);},ms);
+}
+function act(body,okMsg,box,onOk){
+  if(busy) return; busy=true; render();
+  api(body).then(function(s){
+    busy=false;
+    if(!s.ok){ui.msg[box]={t:'err',m:s.virhe}; toast(s.virhe,'err'); render(); return;}
+    ui.msg[box]=okMsg?{t:'ok',m:okMsg}:null; if(okMsg) toast(okMsg,'ok'); if(onOk) onOk(s);
+    var need=applyState(s);
+    (need?loadData():Promise.resolve()).then(render);
+  }).catch(function(e){busy=false; ui.msg[box]={t:'err',m:'Lähetys epäonnistui: '+(e.message||e)}; toast(ui.msg[box].m,'err'); render();});
+}
+/* aina näkyvä ilmoitus (näytön alareuna) ja vahvistusikkuna (näytön keskellä), vierityksestä riippumatta */
+var toastT=null;
+function toast(m,t){var el=$('toast'); el.textContent=m; el.className='toast '+(t||'ok')+' on'; clearTimeout(toastT); toastT=setTimeout(function(){el.className='toast';},4500);}
+function confirmDlg(label,onYes){
+  var d=$('dlg'); $('dlgText').textContent=label; d.hidden=false; document.body.classList.add('dlg-open');
+  function close(){d.hidden=true; document.body.classList.remove('dlg-open'); $('dlgYes').onclick=$('dlgNo').onclick=d.onclick=null; document.onkeydown=null;}
+  $('dlgYes').onclick=function(){close(); onYes();};
+  $('dlgNo').onclick=close;
+  d.onclick=function(e){if(e.target===d) close();};
+  document.onkeydown=function(e){if(e.key==='Escape') close();};
+  $('dlgYes').focus();
+}
+/* innerHTML vain, jos sisältö muuttui: kirjoitettu PIN, valinnat ja kohdistus säilyvät päivityksissä */
+function setHtml(el,h){if(el._h===h) return false; el._h=h; el.innerHTML=h; return true;}
+function msgHtml(box){var m=ui.msg[box]; return m?"<div class='msg "+m.t+"' role='status'>"+esc(m.m)+"</div>":'';}
+
+/* ---------- näkymät ---------- */
+var PH={lataus:'Ladataan',odotus:'Odotetaan lopullista sarjataulukkoa (23.12.)',suojaus:'Suojaukset auki',julkaistu:'Suojaukset lukittu',ryosto:'Ryöstö käynnissä',valmis:'Ryöstö valmis'};
+function renderHero(){
+  var p=phase(); var el=$('phase'); el.className='phase'+(p==='ryosto'?' live':''); el.querySelector('span').textContent=PH[p]||p;
+  tick();
+}
+function tick(){
+  if(!D) return;
+  var p=phase(), c=$('count'), target=null, label='';
+  var times=S?S.ajat:{suojaus:D.times.suojaus,alku:D.times.alku};
+  if(p==='odotus'||p==='suojaus'){target=Date.parse(times.suojaus); label='Suojausaikaa jäljellä';}
+  else if(p==='julkaistu'){target=Date.parse(times.alku); label='Ryöstön alkuun';}
+  else if(p==='ryosto'&&S&&S.vuoro&&S.vuoro.vaihe==='kirjaus'){c.hidden=false;
+    var mins=Math.max(0,Math.floor((now()-Date.parse(S.vuoro.alku))/60000));
+    c.innerHTML="<span class='l'>"+esc(tn(S.vuoro.tid))+" kirjaa vaihtoa ESPN:ään ("+(S.vuoro.n+1)+'/'+D.teams.length+")</span><b>"+mins+"</b><small>min</small>"; return;}
+  else if(p==='ryosto'&&S&&S.vuoro){target=Date.parse(S.vuoro.loppu); label='Vuorossa '+tn(S.vuoro.tid)+' ('+(S.vuoro.n+1)+'/'+D.teams.length+')';}
+  if(!target){c.hidden=true; return;}
+  var ms=target-now(); c.hidden=false;
+  if(ms<=0){c.innerHTML="<span class='l'>"+esc(label)+"</span><b>"+(p==='ryosto'?'Aika loppui':'00:00')+"</b>"; return;}
+  var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+  var parts=d?[[d,'pv'],[h,'h'],[m,'min']]:h?[[h,'h'],[pad(m),'min'],[pad(x),'s']]:[[pad(m),'min'],[pad(x),'s']];
+  c.innerHTML="<span class='l'>"+esc(label)+"</span>"+parts.map(function(q){return "<b>"+q[0]+"</b><small>"+q[1]+"</small>";}).join('');
+}
+
+function renderMe(){
+  var el=$('me'), t=ls(TEAM_KEY), tid=t?+t:null, tm=tid&&D?team(tid):null;
+  var pickT=GAS?"<label class='small muted'>Testaa joukkueena: <select id='teamSel'><option value=''>– valitse –</option>"+D.teams.slice().sort(function(a,b){return a.n<b.n?-1:1;}).map(function(x){
+    return "<option value='"+x.id+"'"+(x.id===tid?' selected':'')+">"+esc(x.n)+"</option>";}).join('')+"</select></label>":'';
+  function bindSel(){var s=$('teamSel'); if(s) s.onchange=function(){ls(TEAM_KEY,s.value||null); me.tid=null; me.pin=null; ui.protect=null; ui.msg={}; resetPick(); render(); refresh();};}
+  if(GAS&&!tm){if(setHtml(el,"<h2>Testitila</h2>"+pickT+"<p class='muted small'>Valitse joukkue ja kirjaudu sen PIN-koodilla (PIN-koodit-välilehti).</p>")) bindSel(); me.tid=null; me.pin=null; return;}
+  if(!tm){setHtml(el,"<h2>Oma joukkue</h2><p class='muted'>Valitse ensin oma joukkueesi Jutila-sivuston etusivulla (Oma joukkue -kortti). Sen jälkeen voit kirjautua tänne joukkueesi PIN-koodilla.</p><a href='./#etusivu'>Valitse joukkue etusivulla →</a>");
+    me.tid=null; me.pin=null; return;}
+  if(me.tid!==tid){me.tid=tid; var saved=null; try{saved=JSON.parse(ls(PIN_KEY)||'null');}catch(e){} me.pin=saved&&saved.tid===tid?saved.pin:null;}
+  var head=pickT+"<h2>"+esc(tm.n)+" <small>"+tm.ord+". ryöstövuoro</small></h2><div class='muted small'>Sarjasija "+tm.rk+". · suojaa "+tm.suoj+" pelaaja"+(tm.suoj>1?'a':'')+"</div>";
+  if(!LIVE){setHtml(el,head); return;}
+  if(S&&S.pinPois){if(setHtml(el,head+"<div class='msg ok small'>"+(authed()?'Kirjautunut ✓':'Kirjaudutaan…')+" PIN-koodit ovat pois käytöstä testin ajan.</div>")) bindSel();
+    return;}
+  if(me.pin&&S&&S.oma){if(setHtml(el,head+"<div class='btns'><span class='msg ok small'>Kirjautunut ✓</span><button type='button' id='logout'>Kirjaudu ulos</button></div>")){
+    bindSel(); $('logout').onclick=function(){me.pin=null; ls(PIN_KEY,null); ui.protect=null; ui.msg={}; render();};} return;}
+  if(!setHtml(el,head+"<form id='pinForm' class='btns' autocomplete='off'><input class='pin' id='pinIn' type='tel' inputmode='numeric' pattern='[0-9]{3}' maxlength='3' aria-label='PIN-koodi' placeholder='•••'><button class='primary' type='submit'"+(busy?' disabled':'')+">Kirjaudu</button></form>"+msgHtml('me')+"<p class='muted small'>PIN-koodin saat liigan adminilta.</p>")) return;
+  bindSel();
+  $('pinForm').onsubmit=function(e){e.preventDefault(); var pin=$('pinIn').value.trim();
+    if(!/^\d{3}$/.test(pin)){ui.msg.me={t:'err',m:'PIN-koodi on kolme numeroa'}; render(); return;}
+    busy=true; api({a:'kirjaudu',tid:tid,pin:pin}).then(function(s){busy=false;
+      if(!s.ok){ui.msg.me={t:'err',m:s.virhe}; render(); return;}
+      me.pin=pin; ls(PIN_KEY,JSON.stringify({tid:tid,pin:pin})); ui.msg={}; ui.protect=null; var need=applyState(s); (need?loadData():Promise.resolve()).then(render);
+    }).catch(function(){busy=false; ui.msg.me={t:'err',m:'Yhteysvirhe'}; render();});};
+}
+
+function renderProtect(){
+  var el=$('protect'), p=phase();
+  if(!LIVE||p!=='suojaus'||!authed()){el.hidden=true; return;}
+  var tm=team(me.tid), st=state(), ros=rosterOf(st,me.tid);
+  if(ui.protect===null) ui.protect=(S.oma.suoj||[]).slice();
+  var sel=ui.protect, saved=S.oma.suoj;
+  /* tallennettu suojaus: tiivis näkymä (vain suojatut + tila); Muuta suojausta avaa rosterin uudelleen */
+  if(saved&&saved.length&&!ui.protEdit){
+    var hs="<h2>Suojaukset <small>tallennettu ✓</small></h2><ul class='list'>"+saved.map(function(id){var pl=PL[id];
+      return pl?"<li class='row prot'>"+plabel(pl).replace("<small>","<small><span class='pbadge'>🛡 Suojattu</span>")+"</li>":'';}).join('')+"</ul>";
+    hs+="<div class='msg ok small'>Suojaus tallennettu. Se näkyy kaikille, ja voit muuttaa sitä klo "+hm(S.ajat.suojaus)+" asti.</div>";
+    hs+="<button type='button' id='editProt'>Muuta suojausta</button>";
+    el.hidden=false; if(!setHtml(el,hs)) return;
+    $('editProt').onclick=function(){ui.protEdit=true; ui.protect=saved.slice(); render();};
+    return;
+  }
+  var h="<h2>Suojaukset <small>"+sel.length+"/"+tm.suoj+"</small></h2>";
+  h+="<p class='muted small'>Valitse "+tm.suoj+" pelaaja"+(tm.suoj>1?'a':'')+", joita ei voi ryöstää. Tallennettu suojaus näkyy kaikille heti. Voit muuttaa valintaa klo "+hm(S.ajat.suojaus)+" asti. Jos et ilmoita, suojataan eniten pisteitä kerännyt pelaaja.</p>";
+  h+="<div class='list'>"+ros.map(function(pl){var on=sel.indexOf(pl.id)>=0, off=!on&&sel.length>=tm.suoj;
+    return "<label class='pick"+(on?' sel':'')+(off?' off':'')+"'><input type='checkbox' data-pid='"+pl.id+"'"+(on?' checked':'')+(off?' disabled':'')+">"+plabel(pl)+"</label>";}).join('')+"</div>";
+  var same=saved&&saved.length===sel.length&&sel.every(function(x){return saved.indexOf(x)>=0;});
+  var full=sel.length===tm.suoj;  /* tallennus vasta, kun kaikki suojaukset (1 tai 2) on valittu */
+  /* kun kaikki suojaukset on valittu, nappi kiinnittyy näytön alareunaan (sticky), eikä se jää huomaamatta */
+  h+="<button class='primary big"+(full&&!same?' ready':'')+"' id='saveProt'"+(busy||same||!full?' disabled':'')+">"+(same?'Suojaus tallennettu ✓':full?'Tallenna suojaus':'Valitse vielä '+(tm.suoj-sel.length)+' pelaaja'+(tm.suoj-sel.length>1?'a':''))+"</button>"+msgHtml('protect');
+  if(!saved||!saved.length) h+="<div class='msg warn small'>Et ole vielä ilmoittanut suojausta.</div>";
+  else h+="<div style='text-align:center'><button type='button' class='linkbtn' id='cancelProt'>Peru muutos</button></div>";
+  el.hidden=false; if(!setHtml(el,h)) return;
+  [].forEach.call(el.querySelectorAll('input[data-pid]'),function(cb){cb.onchange=function(){var id=+cb.getAttribute('data-pid'), i=sel.indexOf(id);
+    var was=sel.length===tm.suoj;
+    if(cb.checked&&i<0) sel.push(id); if(!cb.checked&&i>=0) sel.splice(i,1); ui.msg.protect=null; render();
+    /* valinta täyttyi: tuo Tallenna-nappi näkyviin */
+    if(!was&&sel.length===tm.suoj&&$('saveProt')) $('saveProt').scrollIntoView({behavior:'smooth',block:'nearest'});};});
+  $('saveProt').onclick=function(){act({a:'suojaa',ids:sel},'Suojaus tallennettu.','protect',function(){ui.protEdit=false; ui.protect=null; ui.msg.protect=null;});};
+  if($('cancelProt')) $('cancelProt').onclick=function(){ui.protEdit=false; ui.protect=null; ui.msg.protect=null; render();};
+}
+
+/* sallitut valinnat vuorossa olevalle */
+function options(st,robber){
+  var victims=D.teams.filter(function(t){return t.id!==robber&&!st.robbed[t.id];});
+  return victims;
+}
+function takeInfo(st,p,victim){
+  if(st.moved[p.id]) return 'siirtynyt ryöstössä';
+  if(st.prot[p.id]===victim) return 'suojattu';
+  return '';
+}
+function giveList(st,robber,take){
+  return rosterOf(st,robber).filter(function(p){return !st.moved[p.id]&&(take?((p.g==='G')===(take.g==='G')):true);}).sort(function(a,b){return a.p-b.p;});
+}
+function anyLegal(st,robber){
+  var gives=giveList(st,robber,null), hasG=gives.some(function(p){return p.g==='G';}), hasS=gives.some(function(p){return p.g!=='G';});
+  return options(st,robber).some(function(t){return rosterOf(st,t.id).some(function(p){return !takeInfo(st,p,t.id)&&(p.g==='G'?hasG:hasS);});});
+}
+function renderTurn(){
+  var el=$('turn'), p=phase();
+  if(p!=='ryosto'||!S||!S.vuoro){el.hidden=true; return;}
+  var st=state(), v=S.vuoro, robber=v.tid, mine=authed()&&me.tid===robber, asAdmin=!!S.admin&&ui.forAdmin;
+  if(v.vaihe==='kirjaus'){renderKirjaus(el,v,mine); return;}
+  var late=now()>Date.parse(v.loppu);
+  var h="<h2>Vuoro "+(v.n+1)+"/"+D.teams.length+" <small>"+(late?'aika loppui':'aikaa klo '+hm(v.loppu)+' asti')+"</small></h2>";
+  h+="<div class='row cur'><span class='ord'>"+(v.n+1)+"</span><span class='nm'><b>"+esc(tn(robber))+"</b><small>"+(mine?'Sinun vuorosi!':'valitsee…')+"</small></span></div>";
+  if(!mine&&!asAdmin){
+    if(late) h+="<div class='msg warn small'>Vuoroaika on loppunut. Admin voi tehdä valinnan joukkueen puolesta.</div>";
+    setHtml(el,h); el.hidden=false; return;}
+  if(!anyLegal(st,robber)){h+="<div class='msg warn'>Tälle joukkueelle ei ole yhtään sääntöjen mukaista ryöstöä. Admin päättää jatkosta.</div>"; setHtml(el,h); el.hidden=false; return;}
+  if(asAdmin) h+="<div class='msg warn small'>Teet valinnan adminina joukkueen "+esc(tn(robber))+" puolesta.</div>";
+  var gives=giveList(st,robber,null), hasG=gives.some(function(p){return p.g==='G';}), hasS=gives.some(function(p){return p.g!=='G';});
+  var step=!ui.take?1:!ui.give?2:3;
+  if(step===1){
+    /* 1. vain vapaat joukkueet ja niiden ryöstettävissä olevat pelaajat */
+    h+="<div class='bigstep'><span>1/2</span>Valitse ryöstettävä pelaaja</div><p class='muted small' style='margin:0'>Joukkueittain kolme eniten fantasiapisteitä kerännyttä valittavissa olevaa pelaajaa. \"Näytä kaikki\" avaa koko listan. <span class='inj'>IR</span> <span class='inj'>OUT</span> <span class='inj inj-DTD'>DTD</span> = loukkaantumisstatus ESPN:ssä.</p>";
+    h+="<div class='teams-pick'>"+options(st,robber).map(function(t){
+      var ros=rosterOf(st,t.id), ok=ros.filter(function(pl){return !takeInfo(st,pl,t.id)&&(pl.g==='G'?hasG:hasS);});
+      var prot=ros.filter(function(pl){return st.prot[pl.id]===t.id;}).map(function(pl){return esc(pl.n);});
+      /* päänäkymässä Top 3 valittavissa olevaa (rosterOf on pistejärjestyksessä); avaamalla kaikki */
+      var open=!!ui.openT[t.id], shown=open?ok:ok.slice(0,3);
+      function btn(pl){return "<li><button type='button' class='pickbtn' data-take='"+pl.id+"' data-vic='"+t.id+"'>"+plabel(pl)+"</button></li>";}
+      return "<div class='tp'><div class='tp-h'><b>"+esc(t.n)+"</b><span class='muted small'>"+ok.length+" valittavissa</span></div>"
+        +(ok.length?"<ul class='list'>"+shown.map(btn).join('')+"</ul>":"<p class='muted small' style='margin:0'>Ei valittavissa olevia pelaajia.</p>")
+        +(ok.length>3?"<button type='button' class='linkbtn' data-pt='"+t.id+"'>"+(open?'Näytä vain Top 3':'Näytä kaikki '+ok.length+' ▾')+"</button>":'')
+        +(prot.length?"<p class='muted small' style='margin:0'>🛡 Suojattu: "+prot.join(', ')+"</p>":'')+"</div>";}).join('')+"</div>";
+  } else if(step===2){
+    /* 2. oma rosteri: kenet annat tilalle */
+    var tk=PL[ui.take];
+    h+="<div class='chosen'><span class='muted small'>Ryöstät</span>"+plabel(tk,esc(tn(ui.victim)))+"<button type='button' class='linkbtn' id='chgTake'>Vaihda</button></div>";
+    h+="<div class='bigstep'><span>2/2</span>Kenet annat tilalle?</div><p class='muted small' style='margin:0'>"+(tk.g==='G'?'Maalivahdin tilalle annetaan maalivahti.':'Kenttäpelaajan tilalle annetaan hyökkääjä tai puolustaja.')+"</p>";
+    h+="<ul class='list'>"+giveList(st,robber,tk).map(function(pl){
+      return "<li><button type='button' class='pickbtn' data-give='"+pl.id+"'>"+plabel(pl,st.prot[pl.id]===robber?'🛡 oma suojattu':'')+"</button></li>";}).join('')+"</ul>";
+  } else {
+    /* 3. vain valinnat + Ryöstä! */
+    var X=PL[ui.take], Y=PL[ui.give];
+    h+="<div class='deal'><div class='s'><span class='muted small'>Ryöstät</span><b>"+esc(X.n)+"</b><span class='small muted'>"+esc(X.pos)+" · "+esc(tn(ui.victim))+" · "+fmt(X.p)+" p</span></div><div class='arrow'>⇄</div><div class='s'><span class='muted small'>Annat tilalle</span><b>"+esc(Y.n)+"</b><span class='small muted'>"+esc(Y.pos)+" · "+fmt(Y.p)+" p</span></div></div>";
+    h+="<button class='primary big rob' id='doRob'"+(busy?' disabled':'')+">Ryöstä!</button><div style='text-align:center'><button type='button' class='linkbtn' id='chgAll'>Muuta valintoja</button></div>";
+  }
+  h+=msgHtml('turn');
+  el.hidden=false;
+  if(ui.lastStep!==step){ui.lastStep=step; if(mine||asAdmin) setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},0);}
+  if(!setHtml(el,h)) return;
+  [].forEach.call(el.querySelectorAll('[data-pt]'),function(b){b.onclick=function(){var id=b.getAttribute('data-pt'); ui.openT[id]=!ui.openT[id]; render();};});
+  [].forEach.call(el.querySelectorAll('[data-take]'),function(b){b.onclick=function(){ui.victim=+b.getAttribute('data-vic'); ui.take=+b.getAttribute('data-take'); ui.give=null; ui.msg.turn=null; render();};});
+  [].forEach.call(el.querySelectorAll('[data-give]'),function(b){b.onclick=function(){ui.give=+b.getAttribute('data-give'); render();};});
+  if($('chgTake')) $('chgTake').onclick=function(){ui.take=ui.give=ui.victim=null; render();};
+  if($('chgAll')) $('chgAll').onclick=function(){ui.take=ui.give=ui.victim=null; render();};
+  if($('doRob')) $('doRob').onclick=function(){
+    var body={a:ui.forAdmin&&S.admin?'a_puolesta':'ryosta',n:S.vuoro.n,victim:ui.victim,take:ui.take,give:ui.give};
+    var X=PL[ui.take].n; resetPick(); act(body,'Ryöstö tehty: '+X+'! Tee seuraavaksi vaihtoehdotus ESPN:ssä – ohje Oma ryöstö -kortissa.','journey');};
+}
+/* vuoron 2. vaihe: ryöstäjä kirjaa ilmoittamansa vaihdon ESPN:ään ja kuittaa sen täällä (tai admin kuittaa) */
+function renderKirjaus(el,v,mine){
+  var k=S.picks[v.n], X=PL[k.take], Y=PL[k.give];
+  var h="<h2>Vuoro "+(v.n+1)+"/"+D.teams.length+" <small>ESPN-kirjaus</small></h2>";
+  h+="<div class='row cur'><span class='ord'>"+(v.n+1)+"</span><span class='nm'><b>"+esc(tn(k.robber))+"</b><small>"+(mine?'Kirjaa vaihto ESPN:ään ja kuittaa':'kirjaa vaihtoa ESPN:ään…')+" · ryöstö klo "+hm(k.t)+"</small></span></div>";
+  h+="<div class='deal'><div class='s'><span class='muted small'>"+esc(tn(k.robber))+" saa</span><b>"+esc(X.n)+"</b><span class='small muted'>"+esc(X.pos)+" · "+esc(X.nhl||'')+"</span></div><div class='arrow'>⇄</div><div class='s'><span class='muted small'>"+esc(tn(k.victim))+" saa</span><b>"+esc(Y.n)+"</b><span class='small muted'>"+esc(Y.pos)+" · "+esc(Y.nhl||'')+"</span></div></div>";
+  if(mine){
+    h="<div class='bigstep warnstep'><span>!</span>Tee vaihto nyt ESPN-sovelluksessa</div>"
+      +"<div class='deal'><div class='s'><span class='muted small'>Saat</span><b>"+esc(X.n)+"</b><span class='small muted'>"+esc(X.pos)+" · "+esc(X.nhl||'')+"</span></div><div class='arrow'>⇄</div><div class='s'><span class='muted small'>Annat</span><b>"+esc(Y.n)+"</b><span class='small muted'>"+esc(Y.pos)+" · "+esc(Y.nhl||'')+"</span></div></div>"
+      +"<ol class='steps'><li>Avaa <b>ESPN Fantasy</b> -sovellus.</li><li>Tee vaihtoehdotus (<b>Trade</b>) joukkueelle <b>"+esc(tn(k.victim))+"</b>.</li><li>Annat <b>"+esc(Y.n)+"</b>, saat <b>"+esc(X.n)+"</b>. Ei muita pelaajia.</li><li>Lähetä ehdotus ja kuittaa se alla.</li></ol>"
+      +"<p class='muted small' style='margin:0'>Ryöstö jatkuu seuraavalle vasta kuittauksesi jälkeen.</p>";
+    h+="<button class='primary big' id='doKuit'"+(busy?' disabled':'')+">Vaihto tehty ESPN:ssä</button>";
+  } else if(S.admin){
+    h+="<ol class='small' style='margin:0;padding-left:20px'><li>Avaa ESPN Fantasy -sovellus ja tee vaihtoehdotus (Trade) joukkueelle <b>"+esc(tn(k.victim))+"</b>.</li><li>Annat: <b>"+esc(Y.n)+"</b>. Saat: <b>"+esc(X.n)+"</b>. Ei muita pelaajia.</li><li>Lähetä ehdotus ja kuittaa se alla. Vuoro siirtyy seuraavalle vasta kuittauksen jälkeen. Kohdejoukkue hyväksyy ehdotuksen ESPN:ssä.</li></ol>";
+    h+="<button class='primary big' id='doKuit'"+(busy?' disabled':'')+">Vaihto kirjattu ESPN:ään (admin)</button>";
+  } else {
+    h+="<p class='muted small'>Vuoro siirtyy seuraavalle, kun "+esc(tn(k.robber))+" on kirjannut vaihdon ESPN:ään ja kuitannut sen.</p>";
+  }
+  h+=msgHtml('turn');
+  el.hidden=false; if(!setHtml(el,h)) return;
+  if($('doKuit')) $('doKuit').onclick=function(){ui.kConfirm=false;
+    var self=authed()&&me.tid===S.vuoro.tid;
+    act({a:self?'kuittaa':'a_kuittaa',n:S.vuoro.n},'Kuitattu – vuoro siirtyi seuraavalle.','turn');};
+}
+function resetPick(){ui.victim=ui.take=ui.give=null; ui.confirm=false; ui.forAdmin=false; ui.kConfirm=false; ui.openT={};}
+
+function pickText(k,st){
+  if(k.skip) return "<b>"+esc(tn(k.robber))+"</b> – vuoro ohitettu";
+  return "<b>"+esc(tn(k.robber))+"</b> ryösti <b>"+esc(PL[k.take].n)+"</b> joukkueelta "+esc(tn(k.victim))+" ja antoi tilalle "+esc(PL[k.give].n)
+    +(k.by==='auto'?' <span class=\"tag\">automaattinen</span>':k.by==='admin'?' <span class=\"tag\">admin</span>':'')
+    +(k.kirjattu?' <span class=\"tag ok\">ESPN kirjattu ✓</span>':' <span class=\"tag wait\">odottaa ESPN-kirjausta</span>');
+}
+function renderFeed(){
+  var el=$('feed'); if(!S||!S.picks.length){el.hidden=true; return;}
+  var st=state();
+  setHtml(el,"<h2>Ryöstöloki <small>"+S.picks.length+"/"+D.teams.length+"</small></h2><ul class='list feed'>"+S.picks.slice().reverse().map(function(k){
+    return "<li class='row"+(me.tid&&(k.robber===me.tid||k.victim===me.tid)?' me':'')+"'><span class='ord'>"+(k.n+1)+"</span><span class='nm'>"+pickText(k,st)+"<small>klo "+hm(k.t)+"</small></span></li>";}).join('')+"</ul>");
+  el.hidden=false;
+}
+function renderEspn(){
+  var el=$('espn'), p=phase();
+  if(!S||(p!=='ryosto'&&p!=='valmis')){el.hidden=true; return;}
+  var real=S.picks.filter(function(k){return !k.skip;});
+  if(!real.length){el.hidden=true; return;}
+  var acc=real.filter(function(k){return k.hyvaksytty;}).length, done=real.filter(function(k){return S.espn[k.n];}).length;
+  var h="<h2>Vaihdot ESPN:ssä <small>"+acc+"/"+real.length+" hyväksytty · "+done+" voimassa</small></h2>";
+  h+="<p class='muted small'>Ryöstäjä on kirjannut vaihtoehdotuksen ESPN:ään. Kohdejoukkue hyväksyy sen ESPN:ssä ja kuittaa täällä. Ryöstön jälkeen admin laittaa hyväksytyt vaihdot voimaan ESPN:ssä.</p><ul class='list espn'>";
+  h+=real.map(function(k){var ok=!!S.espn[k.n], hy=!!k.hyvaksytty;
+    var kj=!!k.kirjattu;
+    var st="<span class='tag "+(kj?'ok':'wait')+"'>"+(kj?'kirjattu ✓':'odottaa ESPN-kirjausta')+"</span>"+(kj?" <span class='tag "+(hy?'ok':'wait')+"'>"+(hy?'hyväksytty ✓':'odottaa hyväksyntää')+"</span>":'')+(ok?" <span class='tag ok'>voimassa ✓</span>":'');
+    /* kenen vuoro toimia: ryöstäjä kirjaa, kohdejoukkue hyväksyy, admin laittaa voimaan */
+    var who=!kj?['Ryöstäjä',tn(k.robber),'tekee vaihtoehdotuksen ESPN:ssä ja kuittaa']:!hy?['Kohdejoukkue',tn(k.victim),'hyväksyy ehdotuksen ESPN:ssä ja kuittaa']:!ok?['Admin','','laittaa vaihdon voimaan ESPN:ssä']:null;
+    /* oma vastuu (manageri: ryöstäjä/kohde; admin: voimaan laitto) keltaisella, muiden harmaalla */
+    var mineR=!!who&&((authed()&&((!kj&&k.robber===me.tid)||(kj&&!hy&&k.victim===me.tid)))||(!!S.admin&&kj&&hy&&!ok));
+    if(who) st+="<span class='resp"+(mineR?' mine':'')+"'>⏳ Vastuu: <b>"+esc(who[1]||who[0])+"</b>"+(who[1]?' ('+who[0].toLowerCase()+')':'')+" "+who[2]+"</span>";
+    var ctl='';
+    if(S.admin&&!kj) ctl="<button type='button' data-kj='"+k.n+"'>Kirjattu (admin)</button>";
+    else if(S.admin&&!hy) ctl="<button type='button' data-hy='"+k.n+"'>Hyväksytty (admin)</button>";
+    return "<li class='row"+(ok?' done':'')+(mineR?' mine-resp':'')+"'><span class='ord'>"+(ok?'✓':k.n+1)+"</span>"
+      +"<span class='nm'><b>"+esc(tn(k.robber))+"</b> saa "+esc(PL[k.take].n)+" ("+esc(PL[k.take].pos)+")<small><b>"+esc(tn(k.victim))+"</b> saa "+esc(PL[k.give].n)+" ("+esc(PL[k.give].pos)+")</small><small>"+st+"</small></span>"+ctl+"</li>";}).join('');
+  el.hidden=false; if(!setHtml(el,h+"</ul>"+msgHtml('espn'))) return;
+  [].forEach.call(el.querySelectorAll('[data-espn]'),function(cb){cb.onchange=function(){act({a:'a_espn',n:+cb.getAttribute('data-espn'),done:cb.checked},null,'espn');};});
+  [].forEach.call(el.querySelectorAll('[data-kj]'),function(b){b.onclick=function(){act({a:'a_kuittaa',n:+b.getAttribute('data-kj')},'Merkitty kirjatuksi.','espn');};});
+  [].forEach.call(el.querySelectorAll('[data-hy]'),function(b){b.onclick=function(){act({a:'a_hyvaksy',n:+b.getAttribute('data-hy')},'Merkitty hyväksytyksi.','espn');};});
+}
+
+/* managerin oma polku: kaksi step-by-step-prosessia (oma ryöstö + ryöstö omasta joukkueesta); valmis = vihreä */
+function stepLi(state,title,body){
+  return "<li class='sp "+state+"'><span class='sp-n'>"+(state==='done'?'✓':'')+"</span><div class='sp-b'><b>"+title+"</b>"+(body?"<div class='sp-t'>"+body+"</div>":'')+"</div></li>";
+}
+function nm(id){return esc(PL[id]?PL[id].n:id);}
+function renderJourney(){
+  var el=$('journey'), p=phase();
+  if(!LIVE||!authed()||p==='lataus'){el.hidden=true; return;}
+  var me_=me.tid, t=team(me_), ord=order(), myIdx=ord.indexOf(me_), n=S.picks.length;
+  var myPick=S.picks.filter(function(k){return k.robber===me_;})[0], onMe=S.picks.filter(function(k){return !k.skip&&k.victim===me_;})[0];
+  var cur=S.vuoro||null, myTurnNow=p==='ryosto'&&cur&&cur.tid===me_&&cur.vaihe==='valinta';
+  var blocking=p==='ryosto'&&cur&&cur.vaihe==='kirjaus'&&myPick&&cur.n===myPick.n;
+  var prot=S.suojaukset?(S.suojaukset[me_]||{}).ids||[]:(S.suojNyt&&S.suojNyt[me_]?S.suojNyt[me_].ids:(S.oma&&S.oma.suoj)||[]);
+  var A=[], B=[], btn=[];
+  /* A1 suojaus */
+  if(prot.length&&(S.suojaukset||S.jatetty&&S.jatetty.indexOf(me_)>=0)) A.push(stepLi('done','Suojaukset',prot.map(nm).join(', ')+(S.suojaukset&&S.suojaukset[me_]&&S.suojaukset[me_].auto.length?' (auto)':'')));
+  else if(p==='suojaus') A.push(stepLi('cur','Suojaa '+t.suoj+' pelaaja'+(t.suoj>1?'a':''),'Valitse alla Suojaukset-kortissa klo '+hm(S.ajat.suojaus)+' mennessä. Muuten suojataan eniten pisteitä kerännyt.'));
+  else A.push(stepLi('todo','Suojaa '+t.suoj+' pelaaja'+(t.suoj>1?'a':''),'Suojaukset aukeavat, kun ryöstöjärjestys lukittuu 23.12. aamulla.'));
+  /* A2 oma vuoro */
+  if(myPick&&myPick.skip) A.push(stepLi('done','Ryöstövuoro','Vuoro ohitettiin.'));
+  else if(myPick) A.push(stepLi('done','Ryöstit '+nm(myPick.take),'joukkueelta '+esc(tn(myPick.victim))+', annoit tilalle '+nm(myPick.give)+(myPick.by==='auto'?' (automaattivalinta)':'')));
+  else if(myTurnNow) A.push(stepLi('cur','Sinun vuorosi nyt!','Valitse ryöstettävä ja annettava pelaaja vuorokortissa. Aikaa klo '+hm(cur.loppu)+' asti.'));
+  else {var left=p==='ryosto'?Math.max(0,myIdx-n):myIdx;
+    A.push(stepLi(p==='ryosto'?'cur':'todo','Ryöstövuoro '+(myIdx+1)+'/'+ord.length, p==='ryosto'?(left?'Ennen sinua vielä '+left+' vuoro'+(left>1?'a':'')+'. Pidä sivu auki.':'Vuorosi alkaa kohta.'):'Ryöstö alkaa '+(S.ajat?'klo '+hm(S.ajat.alku):'26.12. klo 21.30')+'.'));}
+  /* A3–A5 */
+  if(!(myPick&&myPick.skip)){
+    var X=myPick&&PL[myPick.take], Y=myPick&&PL[myPick.give];
+    if(myPick&&myPick.kirjattu) A.push(stepLi('done','Vaihtoehdotus tehty ESPN:ssä',''));
+    else if(myPick){A.push(stepLi('cur','Tee vaihtoehdotus ESPN:ssä','Trade joukkueelle <b>'+esc(tn(myPick.victim))+'</b>: annat <b>'+esc(Y.n)+'</b>, saat <b>'+esc(X.n)+'</b>. Ei muita pelaajia. Kuittaa sitten:'
+        +"<div style='margin-top:8px'><button class='primary' id='jKuit'"+(busy?' disabled':'')+">Vaihto tehty ESPN:ssä</button></div>"+(blocking?'<div class="small muted" style="margin-top:4px">Ryöstö jatkuu seuraavalle kuittauksesi jälkeen.</div>':'')));
+      btn.push(['jKuit',{a:'kuittaa',n:myPick.n},'Kiitos! Kirjaus kuitattu.']);}
+    else A.push(stepLi('todo','Tee vaihtoehdotus ESPN:ssä','Ryöstön jälkeen teet vaihdosta ehdotuksen ESPN-sovelluksessa ja kuittaat sen täällä.'));
+    if(myPick&&myPick.hyvaksytty) A.push(stepLi('done',esc(tn(myPick.victim))+' hyväksyi ehdotuksen',''));
+    else A.push(stepLi(myPick&&myPick.kirjattu?'cur':'todo','Kohdejoukkue hyväksyy ehdotuksen',myPick&&myPick.kirjattu?'Odotetaan, että '+esc(tn(myPick.victim))+' hyväksyy ehdotuksen ESPN:ssä.':''));
+    if(myPick&&S.espn[myPick.n]) A.push(stepLi('done','Vaihto voimassa','Pelaajat ovat siirtyneet ESPN:ssä.'));
+    else A.push(stepLi(myPick&&myPick.hyvaksytty?'cur':'todo','Admin laittaa vaihdon voimaan',myPick&&myPick.hyvaksytty?'Tapahtuu ryöstön jälkeen.':''));
+  }
+  /* B: ryöstö omasta joukkueesta */
+  if(onMe){
+    B.push(stepLi('done',esc(tn(onMe.robber))+' ryösti '+nm(onMe.take),'Sait tilalle '+nm(onMe.give)+'.'));
+    if(onMe.kirjattu) B.push(stepLi('done','Vaihtoehdotus saapunut ESPN:ään',''));
+    else B.push(stepLi('cur','Ryöstäjä tekee vaihtoehdotuksen ESPN:ssä','Odotetaan, että '+esc(tn(onMe.robber))+' lähettää ehdotuksen.'));
+    if(onMe.hyvaksytty) B.push(stepLi('done','Hyväksyit ehdotuksen',''));
+    else if(onMe.kirjattu){B.push(stepLi('cur','Hyväksy ehdotus ESPN:ssä','Avaa ESPN Fantasy -sovelluksessa ehdotus joukkueelta <b>'+esc(tn(onMe.robber))+'</b>: annat <b>'+nm(onMe.take)+'</b>, saat <b>'+nm(onMe.give)+'</b>. Hyväksy ja kuittaa:'
+        +"<div style='margin-top:8px'><button class='primary' id='jHy'"+(busy?' disabled':'')+">Hyväksytty ESPN:ssä</button></div>"));
+      btn.push(['jHy',{a:'hyvaksy',n:onMe.n},'Kiitos! Hyväksyntä kuitattu.']);}
+    else B.push(stepLi('todo','Hyväksy ehdotus ESPN:ssä',''));
+    if(S.espn[onMe.n]) B.push(stepLi('done','Vaihto voimassa','Pelaajat ovat siirtyneet ESPN:ssä.'));
+    else B.push(stepLi(onMe.hyvaksytty?'cur':'todo','Admin laittaa vaihdon voimaan',onMe.hyvaksytty?'Tapahtuu ryöstön jälkeen.':''));
+  } else if(p==='valmis'){
+    B.push(stepLi('done','Joukkueeltasi ei ryöstetty','Kaikki pelaajasi säilyivät.'));
+  } else {
+    B.push(stepLi(p==='ryosto'?'cur':'todo','Joku ryöstää joukkueeltasi yhden pelaajan',(prot.length?'Suojatut eivät ole ryöstettävissä: '+prot.map(nm).join(', ')+'. ':'')+'Näet tässä, kuka ryösti ja kenet sait tilalle.'));
+    B.push(stepLi('todo','Ryöstäjä tekee vaihtoehdotuksen ESPN:ssä',''));
+    B.push(stepLi('todo','Hyväksy ehdotus ESPN:ssä',''));
+    B.push(stepLi('todo','Admin laittaa vaihdon voimaan',''));
+  }
+  function numb(L){return L.map(function(x,i){return x.replace("<span class='sp-n'></span>","<span class='sp-n'>"+(i+1)+"</span>");});}
+  A=numb(A); B=numb(B);
+  var doneA=(A.join('').match(/sp done/g)||[]).length, doneB=(B.join('').match(/sp done/g)||[]).length;
+  var h="<h2>"+esc(t.n)+" <small>oma ryöstö</small></h2>";
+  h+="<div class='sp-wrap'><div><div class='sp-h'>Sinun ryöstösi <span>"+doneA+"/"+A.length+"</span></div><ol class='sp-list'>"+A.join('')+"</ol></div>";
+  h+="<div><div class='sp-h'>Ryöstö joukkueestasi <span>"+doneB+"/"+B.length+"</span></div><ol class='sp-list'>"+B.join('')+"</ol></div></div>"+msgHtml('journey');
+  el.hidden=false; if(!setHtml(el,h)) return;
+  btn.forEach(function(b){if($(b[0])) $(b[0]).onclick=function(){act(b[1],b[2],'journey');};});
+}
+/* ryöstäjän tehtävä automaattivalinnan jälkeen: kirjaa vaihto ESPN:ään ja kuittaa (vuoro on jo siirtynyt) */
+function renderRobTodo(){
+  var el=$('robtodo');
+  if(!LIVE||!authed()){el.hidden=true; return;}
+  var cur=S.vuoro&&S.vuoro.vaihe==='kirjaus'?S.vuoro.n:-1;
+  var k=S.picks.filter(function(x){return !x.skip&&x.robber===me.tid&&!x.kirjattu&&x.n!==cur;})[0];
+  if(!k){el.hidden=true; return;}
+  var X=PL[k.take], Y=PL[k.give];
+  var h="<h2>Kirjaa vaihto ESPN:ään <small>toimenpide</small></h2><p>Admin teki joukkueesi puolesta automaattivalinnan: ryöstit <b>"+esc(X.n)+"</b> ("+esc(X.pos)+") joukkueelta <b>"+esc(tn(k.victim))+"</b> ja annoit tilalle <b>"+esc(Y.n)+"</b> ("+esc(Y.pos)+"). Ryöstö jatkui jo seuraavalle.</p>";
+  h+="<ol class='small' style='margin:0;padding-left:20px'><li>Avaa ESPN Fantasy -sovellus ja tee vaihtoehdotus (Trade) joukkueelle <b>"+esc(tn(k.victim))+"</b>.</li><li>Annat: <b>"+esc(Y.n)+"</b>. Saat: <b>"+esc(X.n)+"</b>. Ei muita pelaajia.</li><li>Lähetä ehdotus ja kuittaa se alla.</li></ol>";
+  h+="<button class='primary big' id='doRk'"+(busy?' disabled':'')+">Vaihto tehty ESPN:ssä</button>";
+  h+=msgHtml('robtodo');
+  el.hidden=false; if(!setHtml(el,h)) return;
+  if($('doRk')) $('doRk').onclick=function(){ui.rConfirm=false; act({a:'kuittaa',n:k.n},'Kiitos! Kirjaus kuitattu.','robtodo');};
+}
+/* kohdejoukkueen tehtävä: hyväksy saapunut vaihtoehdotus ESPN:ssä ja kuittaa */
+function renderTodo(){
+  var el=$('todo');
+  if(!LIVE||!authed()){el.hidden=true; return;}
+  var k=S.picks.filter(function(x){return !x.skip&&x.victim===me.tid;})[0];
+  if(!k||k.hyvaksytty){el.hidden=true; return;}
+  var X=PL[k.take], Y=PL[k.give];
+  var h="<h2>Sinulta ryöstettiin <small>toimenpide</small></h2><p><b>"+esc(tn(k.robber))+"</b> ryösti <b>"+esc(X.n)+"</b> ja antoi tilalle <b>"+esc(Y.n)+"</b>.</p>";
+  if(!k.kirjattu) h+="<div class='msg small'>"+esc(tn(k.robber))+" kirjaa parhaillaan vaihtoehdotusta ESPN:ään. Odota, että ehdotus saapuu.</div>";
+  else {
+    h+="<ol class='small' style='margin:0;padding-left:20px'><li>Avaa ESPN Fantasy -sovellus ja saapunut vaihtoehdotus joukkueelta <b>"+esc(tn(k.robber))+"</b>.</li><li>Tarkista: annat <b>"+esc(X.n)+"</b>, saat <b>"+esc(Y.n)+"</b>. Ei muita pelaajia.</li><li>Hyväksy ehdotus ja kuittaa se alla. Admin laittaa vaihdon voimaan ryöstön jälkeen.</li></ol>";
+    h+="<button class='primary big' id='doHy'"+(busy?' disabled':'')+">Hyväksytty ESPN:ssä</button>";
+  }
+  h+=msgHtml('todo');
+  el.hidden=false; if(!setHtml(el,h)) return;
+  if($('doHy')) $('doHy').onclick=function(){ui.hConfirm=false; act({a:'hyvaksy',n:k.n},'Kiitos! Hyväksyntä kuitattu.','todo');};
+}
+function renderOrder(){
+  var el=$('order'), st=state(), cur=S&&S.vuoro?S.vuoro.tid:null, pub=!!(S&&S.suojaukset);
+  var h="<h2>Ryöstöjärjestys <small>"+(D.order_final?'lopullinen · pelit 22.12. asti':'alustava – '+esc(D.standings_date))+"</small></h2>";
+  var showSt=!!(S&&S.jatetty&&LIVE&&!pub);
+  if(showSt){var nj=S.jatetty.length, nt=D.teams.length;
+    h+="<div class='sprog'><div class='sprog-t'><b>Suojauksen ilmoittaneita "+nj+"/"+nt+"</b><span>lukittuvat klo "+hm(S.ajat.suojaus)+"</span></div><div class='prog'><i style='width:"+Math.round(100*nj/nt)+"%'></i></div></div>";}
+  if(!D.order_final) h+="<p class='muted small'>Lopullinen järjestys lukittuu 23.12. aamulla viimeisten ennen joulua pelattujen pelien (22.12.) jälkeen. Neljä viimeistä suojaa kaksi pelaajaa.</p>";
+  h+="<ol class='list'>"+order().map(function(id){var t=team(id), k=st.did[id], cls='row'+(k?' done':'')+(id===cur?' cur':'')+(id===me.tid?' me':'');
+    var sub='sija '+t.rk+'. · '+fmt(t.p)+' p · suojaa '+t.suoj;
+    var sjx=pub?S.suojaukset[id]:(S.suojNyt||{})[id];
+    if(sjx&&sjx.ids.length) sub+=' · 🛡 '+sjx.ids.map(function(x){return esc(PL[x]?PL[x].n:x)+(st.autoP[x]?' (auto)':'');}).join(', ');
+    if(st.robbed[id]) sub+=' · ryöstetty';
+    var badge=showSt?(S.jatetty.indexOf(id)>=0?((S.autoJatetty||[]).indexOf(id)>=0?"<span class='st ok'>🛡 Auto (admin)</span>":"<span class='st ok'>🛡 Ilmoitettu</span>"):"<span class='st wait'>Ei vielä</span>"):'';
+    return "<li class='"+cls+"'><span class='ord'>"+t.ord+"</span><span class='nm'><b>"+esc(t.n)+"</b><small>"+sub+"</small></span>"+badge+"</li>";}).join('')+"</ol>";
+  setHtml(el,h);
+}
+var openTeams={};
+function renderTeams(){
+  var el=$('teams'), st=state();
+  var h="<h2>Rosterit <small>"+(D.source==='espn'?'ESPN':'pelipäivä')+" "+esc(D.source==='espn'?new Date(D.rosters_at).toLocaleString('fi-FI',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'}):D.rosters_at)+"</small></h2>";
+  h+="<p class='muted small'><span class='pbadge'>🛡 Suojattu</span> ei voi ryöstää · <span class='mbadge'>🔒 Siirtynyt</span> siirtynyt ryöstössä, ei voi siirtää uudelleen. <span class='inj'>IR</span> loukkaantumislistalla · <span class='inj'>OUT</span> ei pelaa · <span class='inj inj-DTD'>DTD</span> pelaaminen epävarmaa (ESPN, rosterien hakuhetki). Pisteet = kauden fantasiapisteet.</p>";
+  h+=order().slice().reverse().map(function(id){var t=team(id), ros=rosterOf(st,id);
+    return "<details class='tm' data-tm='"+id+"'"+(openTeams[id]?' open':'')+"><summary><span class='nm'>"+esc(t.n)+"</span><span class='muted small'>"+t.rk+". "+(st.robbed[id]?'· ryöstetty':'')+"</span></summary><ul class='list'>"+ros.map(function(pl){
+      var pr=st.prot[pl.id]===id, mv=!!st.moved[pl.id];
+      var x=mv?(pl.t===id?'':'tuli joukkueesta '+esc(tn(pl.t))):'';
+      var badge=(pr?"<span class='pbadge'>🛡 Suojattu"+(st.autoP[pl.id]?' (auto)':'')+"</span>":'')+(mv?"<span class='mbadge'>🔒 Siirtynyt</span>":'');
+      return "<li class='row"+(pr?' prot':'')+(mv?' mvd':'')+"'>"+plabel(pl,x).replace("<small>","<small>"+badge)+"</li>";}).join('')+"</ul></details>";}).join('');
+  if(!setHtml(el,h)) return;
+  [].forEach.call(el.querySelectorAll('details[data-tm]'),function(d){d.ontoggle=function(){openTeams[d.getAttribute('data-tm')]=d.open;};});
+}
+
+/* adminin kokonaistila: managerien ja adminin avoimet toimenpiteet */
+function adminStatus(){
+  var p=phase(), nT=D.teams.length, st=state(), picks=S.picks, real=picks.filter(function(k){return !k.skip;});
+  var cur=S.vuoro||null, late=p==='ryosto'&&cur&&cur.vaihe==='valinta'&&now()>Date.parse(cur.loppu);
+  var stuck=p==='ryosto'&&cur&&cur.vaihe==='valinta'&&!anyLegal(st,cur.tid);
+  var adminOpen=[];
+  if(late) adminOpen.push(['Vuoroaika loppui: '+tn(cur.tid),'Tee automaattivalinta tai valinta puolesta.','aAuto2','Automaattivalinta']);
+  if(stuck&&cur.n===nT-1) adminOpen.push(['Ei sallittua ryöstöä: '+tn(cur.tid),'Ohita vuoro.','aSkip2','Ohita vuoro']);
+  if(vstate().ready) adminOpen.push(['Laita kaikki vaihdot voimaan ESPN:ssä','Kaikki '+real.length+' vaihtoa on hyväksytty. Laita ne voimaan ESPN:ssä ja kuittaa tästä.','aVoimaan','Kaikki voimassa']);
+  var vOld=!(S.versio>=VAADITTU_VERSIO);
+  var h=(vOld?"<div class='fr hot'><div class='fr-w'><b>Apps Scriptin koodi on vanha</b> (palvelin "+(S.versio||'ei versiota')+", sivu vaatii "+VAADITTU_VERSIO+"). Kopioi mainin <code>ryosto/Code.gs</code> Apps Scriptiin ja tee <b>Hallinnoi käyttöönottoja → Muokkaa → Uusi versio</b>. Osa toiminnoista ei toimi ennen päivitystä.</div></div>":'')+freshness()+overview();
+  if(adminOpen.length) h+="<div class='as-todos'>"+adminOpen.map(function(x){return "<div class='as-todo'><b>⚠ "+esc(x[0])+"</b><span>"+esc(x[1])+"</span><button type='button' class='primary' id='"+x[2]+"'>"+esc(x[3])+"</button></div>";}).join('')+"</div>";
+  if(p==='suojaus'||p==='odotus'){var sj=(S.jatetty||[]).length;
+    h+="<div class='cp'><div class='cp-h'><b>Suojaukset</b><span>"+sj+"/"+nT+"</span></div><div class='prog'><i style='width:"+Math.round(100*sj/nT)+"%'></i></div></div>";}
+  if(p==='ryosto'||p==='valmis'||p==='julkaistu') h+=path1(cur,late,stuck)+path2();
+  return {html:h, open:adminOpen.length};
+}
+/* datan ajantasaisuus: järjestyksen lukitus ja rosterien hakuaika (ennen jäädytystä) */
+function freshness(){
+  var p=phase(), at=Date.parse(D.rosters_at), age=isNaN(at)?null:Math.round((now()-at)/60000);
+  var ord=D.order_final?"<b>lopullinen</b> (sarjataulukko "+esc(D.standings_date)+")":"<b>alustava</b> (sarjataulukko "+esc(D.standings_date)+")";
+  var ros, cls='ok';
+  if(S.jaa){ros="<b>jäädytetty</b> ryöstön alussa (haettu "+(isNaN(at)?esc(D.rosters_at):new Date(at).toLocaleString('fi-FI',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'}))+", "+esc(D.source)+")";}
+  else {
+    ros="haettu "+(isNaN(at)?esc(D.rosters_at):new Date(at).toLocaleString('fi-FI',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'}))+(age!==null?" ("+(age<120?age+' min':Math.round(age/60)+' h')+" sitten)":'')+", "+esc(D.source);
+    /* suojausten lukituksen ja ryöstön alun välissä rosterien pitää olla tuoreet: varoitus, jos yli 20 min vanhat */
+    if(p==='julkaistu'&&age!==null&&age>20) cls='hot';
+    else if(D.source!=='espn') cls='run';
+  }
+  var h="<div class='fr "+cls+"'><div><span>Järjestys</span>"+ord+"</div><div><span>Rosterit</span>"+ros+"</div>";
+  if(cls==='hot') h+="<div class='fr-w'>Rosterit yli 20 min vanhat. Aja GitHubissa <b>Ryöstö: päivitä rosterit</b> ja tarkista aika uudelleen ennen ryöstön alkua (klo "+hm(S.ajat.alku)+"), jolloin rosterit jäädytetään.</div>";
+  else if(cls==='run') h+="<div class='fr-w'>Rosterit tulivat repon datasta, eivät suoraan ESPN:stä. Aja <b>Ryöstö: päivitä rosterit</b>.</div>";
+  return h+"</div>";
+}
+/* koko ryöstön tila yhdellä silmäyksellä: polut allekkain, sarakkeet ryöstöjärjestyksessä (1–18) */
+function overview(){
+  var p=phase(), ord=order(), nT=ord.length, picks=S.picks, cur=S.vuoro;
+  var late=p==='ryosto'&&cur&&cur.vaihe==='valinta'&&now()>Date.parse(cur.loppu);
+  var jat=S.suojaukset?null:(S.jatetty||[]);
+  /* tila per solu: ok (vihreä), run (keltainen, kesken), hot (punainen, admin), skip (ohitettu), no (ei vielä) */
+  var rows=[
+    ['Suojaus','managerit',function(i,tid,k){return (S.suojaukset||jat.indexOf(tid)>=0)?'ok':(p==='suojaus'?'run':'no');}],
+    ['Ryöstö','Polku 1',function(i,tid,k){return k?(k.skip?'skip':'ok'):(p==='ryosto'&&cur&&cur.n===i?(late?'hot':'run'):'no');}],
+    ['Kirjattu','ryöstäjä',function(i,tid,k){return !k||k.skip?(k?'skip':'no'):(k.kirjattu?'ok':'run');}],
+    ['Hyväksytty','kohde',function(i,tid,k){return !k||k.skip?(k?'skip':'no'):(k.hyvaksytty?'ok':(k.kirjattu?'run':'no'));}],
+  ];
+  var h="<div class='ov'><div class='ov-h'>Ryöstön tila <span>sarakkeet = ryöstövuorot 1–"+nT+"</span></div><div class='mx' style='--n:"+nT+"'>";
+  h+="<div class='mx-l'></div>"+ord.map(function(tid,i){return "<div class='mx-num"+(cur&&cur.n===i&&p==='ryosto'?' now':'')+"' title='"+(i+1)+". "+esc(tn(tid))+"'>"+(i+1)+"</div>";}).join('')+"<div class='mx-c'></div>";
+  rows.forEach(function(r){
+    var cells=ord.map(function(tid,i){return r[2](i,tid,picks[i]);});
+    var ok=cells.filter(function(c){return c==='ok';}).length, tot=cells.filter(function(c){return c!=='skip';}).length;
+    var open=cells.filter(function(c){return c==='run'||c==='hot';}).length;
+    h+="<div class='mx-l'><b>"+r[0]+"</b><span>"+r[1]+"</span></div>";
+    h+=cells.map(function(c,i){var tid=ord[i], k=picks[i];
+      var tip=(i+1)+". "+tn(tid)+(k&&!k.skip?' ← '+(PL[k.take]?PL[k.take].n:'')+' ('+tn(k.victim)+')':'')+' – '+r[0]+': '+({ok:'valmis',run:'kesken',hot:'admin',skip:'ohitettu',no:'ei vielä'})[c];
+      return "<i class='mx-"+c+"' title='"+esc(tip)+"'></i>";}).join('');
+    h+="<div class='mx-c'><b>"+ok+"/"+tot+"</b>"+(open?"<span>"+open+" kesken</span>":'')+"</div>";
+  });
+  /* Voimassa: yksi adminin kuittaus kaikille vaihdoille, kun kaikki on hyväksytty */
+  var V=vstate();
+  h+="<div class='mx-l'><b>Voimassa</b><span>admin</span></div><div class='mx-span mx-"+V.c+"'>"+V.t+"</div><div class='mx-c'><b>"+(V.c==='ok'?'✓':'–')+"</b></div>";
+  h+="</div><div class='mx-leg'><i class='mx-ok'></i>valmis <i class='mx-run'></i>kesken <i class='mx-hot'></i>admin <i class='mx-no'></i>ei vielä</div>";
+  /* keskeneräiset yksittäiset ryöstöt nimeltä */
+  return h+"</div>";
+}
+/* vaihtojen voimaan laitto: yksi kuittaus kaikille */
+function vstate(){
+  var p=phase(), real=S.picks.filter(function(k){return !k.skip;}), hy=real.filter(function(k){return k.hyvaksytty;}).length;
+  var done=real.length>0&&real.every(function(k){return S.espn[k.n];});
+  if(done) return {c:'ok',t:'Kaikki '+real.length+' vaihtoa voimassa'};
+  if(p==='valmis'&&hy===real.length&&real.length) return {c:'hot',t:'Kaikki hyväksytty – laita voimaan ESPN:ssä',ready:true};
+  return {c:'no',t:'Kun kaikki vaihdot on hyväksytty ('+hy+'/'+(p==='valmis'?real.length:D.teams.length-(S.picks.length-real.length))+')'};
+}
+function dur(ms){var m=Math.round(ms/60000); return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';}
+/* kriittinen polku 1: ryöstöt joukkue joukkueelta järjestyksessä (vuoro siirtyy, kun ryöstö on ilmoitettu) */
+function path1(cur,late,stuck){
+  var ord=order(), nT=ord.length, picks=S.picks, n=picks.length, alku=Date.parse((S.vuoro&&n===0&&S.vuoro.alku)||S.ajat.alku);
+  var starts=[], durs=[];
+  for(var i=0;i<n;i++){var a=i?Date.parse(picks[i-1].t):alku; starts.push(a); durs.push(Math.max(0,Date.parse(picks[i].t)-a));}
+  var avg=durs.length?durs.reduce(function(a,b){return a+b;},0)/durs.length:null;
+  var pc=Math.round(100*n/nT), started=now()>=alku;
+  var h="<div class='cp'><div class='cp-h'><b>Polku 1 · Ryöstöjen eteneminen</b><span>"+n+"/"+nT+" · "+pc+" %</span></div>";
+  h+="<div class='cp-strip'>"+ord.map(function(tid,i){var k=picks[i];
+    var c=k?(k.skip?'skip':'done'):(cur&&cur.n===i?(late||stuck?'late':'cur'):'todo');
+    return "<i class='"+c+"' title='"+(i+1)+". "+esc(tn(tid))+"'></i>";}).join('')+"</div>";
+  var meta=[];
+  if(started&&n) meta.push('Kesto '+dur((n===nT?Date.parse(picks[n-1].t):now())-alku));
+  if(avg!==null) meta.push('keskimäärin '+dur(avg)+' / vuoro');
+  if(avg!==null&&n<nT) meta.push('arvio valmis klo '+hm(new Date(now()+avg*(nT-n)).toISOString()));
+  if(!started) meta.push('Alkaa klo '+hm(S.ajat.alku));
+  if(meta.length) h+="<div class='cp-meta'>"+meta.join(' · ')+"</div>";
+  /* näkyvissä 2 viimeisintä ryöstöä, vuorossa oleva ja 3 seuraavaa; loput "Näytä kaikki" */
+  var from=ui.p1All?0:Math.max(0,n-2), to=ui.p1All?nT:Math.min(nT,n+4);
+  if(from>0) h+="<button type='button' class='linkbtn' data-p1>Näytä kaikki "+nT+" vuoroa ("+from+" aiempaa piilossa)</button>";
+  h+="<ol class='cp-list'>"+ord.map(function(tid,i){if(i<from||i>=to) return ''; var k=picks[i], c, body;
+    if(k&&k.skip){c='skip'; body='vuoro ohitettu';}
+    else if(k){c='done'; body='ryösti <b>'+nm(k.take)+'</b> ('+esc(tn(k.victim))+'), antoi '+nm(k.give)+' · klo '+hm(k.t)+' · '+dur(durs[i])+(k.by!=='manageri'?" <span class='tag'>"+(k.by==='auto'?'auto':'admin')+"</span>":'');}
+    else if(cur&&cur.n===i){c=late||stuck?'late':'cur'; body=stuck?'ei sallittua ryöstöä – admin ohittaa':late?'<b>vuoroaika loppui</b> – admin tekee valinnan':'valitsee… aikaa klo '+hm(cur.loppu)+' asti';}
+    else {c='todo'; body='';}
+    /* aktiivisen vuoron rivillä adminin vuorotoiminnot */
+    var acts='';
+    if(c==='cur'||c==='late'){
+      acts="<div class='cp-act'>"
+        +"<button type='button'"+(late?" class='primary'":'')+" id='aAuto'>Automaattivalinta</button>"
+        +"<button type='button' id='aFor'>Valitse puolesta</button>"
+        +"<button type='button' id='aTimer'>Nollaa ajastin</button>"
+        /* Ohita vuoro vain sarjakärjelle (viimeinen vuoro), jolle ei ehkä jää sallittua kohdetta */
+        +(i===nT-1?"<button type='button'"+(stuck?" class='primary'":'')+" id='aSkip'>Ohita vuoro</button>":'')+"</div>"
+        +"<div class='small muted' style='margin-top:4px'>Automaattivalinta: eniten pisteitä kerännyt tarjolla oleva ⇄ vähiten kerännyt sopiva oma."+(i===nT-1?' Ohita vain, jos sallittua ryöstöä ei ole.':'')+"</div>";
+    }
+    return "<li class='"+c+"'><span class='cp-n'>"+(c==='done'?'✓':c==='skip'?'–':(i+1))+"</span><div style='flex:1;min-width:0'><b>"+(i+1)+". "+esc(tn(tid))+"</b>"+(body?"<div class='small'>"+body+"</div>":'')+acts+"</div></li>";}).join('')+"</ol>";
+  if(to<nT) h+="<div class='cp-meta'>+ "+(nT-to)+" myöhempää vuoroa"+(ui.p1All?'':" · <button type='button' class='linkbtn' data-p1>näytä kaikki</button>")+"</div>";
+  if(ui.p1All) h+="<button type='button' class='linkbtn' data-p1>Näytä vain nykyhetki</button>";
+  return h+"</div>";
+  return h;
+}
+/* kriittinen polku 2: jokaisen ryöstön ESPN-kirjaus (ryöstäjä) ja hyväksyntä (kohdejoukkue), lopuksi voimaan (admin) */
+function path2(){
+  var real=S.picks.filter(function(k){return !k.skip;}), N=real.length;
+  var kj=real.filter(function(k){return k.kirjattu;}).length, hy=real.filter(function(k){return k.hyvaksytty;}).length, vo=real.filter(function(k){return S.espn[k.n];}).length;
+  var tot=Math.max(1,(N+(phase()==='valmis'?0:D.teams.length-S.picks.length))*2), pc=Math.round(100*(kj+hy)/tot);
+  var h="<div class='cp'><div class='cp-h'><b>Polku 2 · ESPN-vaihdot</b><span>"+pc+" %</span></div>";
+  h+="<div class='cp-kpi'><div><b>"+kj+"/"+N+"</b><span>kirjattu (ryöstäjä)</span></div><div><b>"+hy+"/"+N+"</b><span>hyväksytty (kohde)</span></div><div><b>"+vo+"/"+N+"</b><span>voimassa (admin)</span></div></div>";
+  if(!N){h+="<div class='cp-meta'>Ei vielä ryöstöjä.</div></div>"; return h;}
+  /* avoimet ensin, vanhin ensin */
+  var rows=real.slice().sort(function(a,b){var sa=(a.kirjattu?1:0)+(a.hyvaksytty?1:0)+(S.espn[a.n]?1:0), sb=(b.kirjattu?1:0)+(b.hyvaksytty?1:0)+(S.espn[b.n]?1:0); return sa-sb||a.n-b.n;});
+  h+="<ul class='cp-rows'>"+rows.map(function(k){
+    var s1=k.kirjattu?'done':'cur', s2=k.hyvaksytty?'done':(k.kirjattu?'cur':'todo'), s3=S.espn[k.n]?'done':(k.hyvaksytty?(phase()==='valmis'?'cur':'todo'):'todo');
+    var wait=!k.kirjattu?'Odottaa: '+esc(tn(k.robber))+' kirjaa':!k.hyvaksytty?'Odottaa: '+esc(tn(k.victim))+' hyväksyy':!S.espn[k.n]?'Odottaa: admin laittaa voimaan':'Valmis';
+    var age=!k.kirjattu?dur(now()-Date.parse(k.t)):'';
+    return "<li><div class='cp-r1'><span class='cp-k'>"+(k.n+1)+"</span><b>"+esc(tn(k.robber))+"</b> ← "+nm(k.take)+" <span class='muted'>("+esc(tn(k.victim))+")</span></div>"
+      +"<div class='cp-st'><span class='"+s1+"'>Kirjattu</span><span class='"+s2+"'>Hyväksytty</span><span class='"+s3+"'>Voimassa</span></div>"
+      +"<div class='small "+(wait==='Valmis'?'muted':'')+"'>"+wait+(age?' · '+age+' ryöstöstä':'')+"</div>"
+      +(!k.kirjattu?"<button type='button' data-kj='"+k.n+"'>Kirjattu (admin)</button>":!k.hyvaksytty?"<button type='button' data-hy='"+k.n+"'>Hyväksytty (admin)</button>":'')
+      +"</li>";}).join('')+"</ul></div>";
+  return h;
+}
+function renderAdmin(){
+  var el=$('admin');
+  if(LIVE&&S&&!S.admin&&ui.adminForm){
+    el.hidden=false;
+    if(setHtml(el,"<h2>Admin <small>kirjautuminen</small></h2><form id='aLogin' class='btns'><input type='password' id='aPw' autocomplete='current-password' placeholder='Admin-salasana' style='max-width:240px'><button class='primary' type='submit'>Kirjaudu</button><button type='button' id='aCancel'>Peru</button></form>"+msgHtml('admin'))){
+      $('aCancel').onclick=function(){ui.adminForm=false; ui.msg.admin=null; render();};
+      $('aLogin').onsubmit=function(e){e.preventDefault(); var pw=$('aPw').value; if(!pw) return;
+        api({a:'a_kirjaudu',admin:pw}).then(function(s){
+          if(!s.ok){ui.msg.admin={t:'err',m:s.virhe}; el._h=null; render(); return;}
+          adminPw=pw; ss(ADMIN_KEY,pw); ui.adminForm=false; ui.msg.admin=null; var need=applyState(s); (need?loadData():Promise.resolve()).then(render);
+        }).catch(function(){ui.msg.admin={t:'err',m:'Yhteysvirhe'}; el._h=null; render();});};
+    }
+    return;}
+  if(!LIVE||!S||!S.admin){el.hidden=true; return;}
+  var p=phase(), AS=adminStatus(), h="<h2>Admin <small>ylläpito</small></h2>"+AS.html;
+  h+="<div class='small muted'>Vaihe: "+esc(PH[p])+" · data "+esc(D.v)+" ("+esc(D.source)+", "+esc(D.rosters_at)+")"+(S.jaa?' · rosterit jäädytetty':'')+"</div>";
+  if(p==='suojaus'&&S.jatetty){
+    var ei=order().filter(function(id){return S.jatetty.indexOf(id)<0;});
+    h+="<div class='step'>Automaattisuojaus</div>";
+    if(!ei.length) h+="<p class='small muted'>Kaikki joukkueet ovat ilmoittaneet suojauksen.</p>";
+    else {
+      h+="<p class='muted small'>Merkitsee joukkueen automaattisuojaukselle. Suojattavat pelaajat (1 tai 2 eniten fantasiapisteitä kerännyttä) lasketaan lopullisesti takarajan pisteillä. Manageri voi vielä tehdä oman valinnan takarajaan asti. Takarajalla ilmoittamattomat suojataan automaattisesti joka tapauksessa.</p>";
+      h+="<ul class='list'>"+ei.map(function(id){var t=team(id);
+        return "<li class='row'><span class='ord'>"+t.ord+"</span><span class='nm'><b>"+esc(t.n)+"</b><small>suojaa "+t.suoj+"</small></span><button type='button' style='flex:none;padding:7px 10px' data-as='"+id+"'>🛡 Auto</button></li>";}).join('')+"</ul>";
+      h+="<div class='btns'><button type='button' id='aAsAll'>Suojaa kaikki ilmoittamattomat ("+ei.length+")</button></div>";
+    }
+  }
+  if(p==='ryosto'&&S.vuoro&&S.vuoro.vaihe==='kirjaus'){
+    h+="<p class='small'>"+esc(tn(S.vuoro.tid))+" kirjaa vaihtoa ESPN:ään. Voit kuitata sen puolesta Vuoro-kortista, kun vaihto on kirjattu (esim. teit sen itse automaattivalinnan jälkeen).</p>";
+  }
+  if(p==='odotus'||p==='suojaus'||p==='julkaistu'){
+    h+="<div class='step'>Force start</div><p class='muted small'>Käynnistää ryöstön heti: suojaukset lukitaan (ilmoittamattomille automaattisuojaus), rosterit jäädytetään ja ensimmäinen vuoro alkaa. Ei voi perua – vain Nollaa koko ryöstö palauttaa alkutilaan.</p>";
+    h+="<div class='btns'><input type='text' id='aStart' placeholder='Kirjoita START' style='max-width:160px'><button type='button' class='primary' id='aStartBtn'>Force start</button></div>";
+  }
+  if(S.picks.length) h+="<div class='btns'><button type='button' id='aUndo'>Peru viimeisin ryöstö</button></div>";
+  if(!S.picks.length) h+="<div class='btns'><button type='button' id='aRefresh'>Hae rosterit uudelleen</button></div><p class='muted small'>Hakee julkaistun ryosto.json-tiedoston. Aja ensin GitHubissa työnkulku ”Ryöstö: päivitä rosterit”. Toimii vain ennen ensimmäistä ryöstöä.</p>";
+  h+="<details><summary class='small'>Nollaa koko ryöstö (testiajon jälkeen)</summary><div class='btns'><input type='text' id='aReset' placeholder='Kirjoita NOLLAA'><button type='button' id='aResetBtn'>Nollaa</button></div></details>";
+  h+="<div class='btns'><button type='button' id='aOut'>Kirjaudu ulos administa</button></div>"+msgHtml('admin');
+  el.hidden=false; if(!setHtml(el,h)) return;
+  function on(id,f){if($(id)) $(id).onclick=f;}
+  function ask(label,body,ok){confirmDlg(label,function(){act(body,ok,'admin');});}
+  on('aAuto',function(){ask('Tehdäänkö automaattivalinta joukkueelle '+tn(S.vuoro.tid)+'?',{a:'a_auto',n:S.picks.length},'Automaattivalinta tehty.');});
+  on('aFor',function(){resetPick(); ui.forAdmin=true; setView('main',1); render(); $('turn').scrollIntoView({behavior:'smooth'});});
+  on('aTimer',function(){act({a:'a_ajastin'},'Ajastin nollattu.','admin');});
+  on('aSkip',function(){ask('Ohitetaanko joukkueen '+tn(S.vuoro.tid)+' vuoro?',{a:'a_ohita',n:S.picks.length},'Vuoro ohitettu.');});
+  on('aUndo',function(){var n=S.picks.length, k=S.picks[n-1]; ask('Perutaanko vuoro '+n+' ('+tn(k.robber)+')?'+(k.kirjattu?' Vaihto on jo kuitattu kirjatuksi – peru ehdotus myös ESPN:ssä.':''),{a:'a_peru',n:n-1},'Viimeisin peruttu.');});
+  on('aRefresh',function(){act({a:'a_paivita'},'Rosterit haettu.','admin');});
+  [].forEach.call(el.querySelectorAll('[data-as]'),function(b){b.onclick=function(){var id=+b.getAttribute('data-as');
+    ask('Aktivoidaanko automaattisuojaus joukkueelle '+tn(id)+'?',{a:'a_autosuoj',tid:id},'Automaattisuojaus aktivoitu: '+tn(id)+'.');};});
+  on('aAsAll',function(){var n=D.teams.length-S.jatetty.length; ask('Aktivoidaanko automaattisuojaus kaikille '+n+' ilmoittamattomalle joukkueelle?',{a:'a_autosuoj',kaikki:true},'Automaattisuojaus aktivoitu '+n+' joukkueelle.');});
+  on('aAuto2',function(){ask('Tehdäänkö automaattivalinta joukkueelle '+tn(S.vuoro.tid)+'?',{a:'a_auto',n:S.picks.length},'Automaattivalinta tehty.');});
+  on('aSkip2',function(){ask('Ohitetaanko joukkueen '+tn(S.vuoro.tid)+' vuoro?',{a:'a_ohita',n:S.picks.length},'Vuoro ohitettu.');});
+  [].forEach.call(el.querySelectorAll('[data-p1]'),function(b){b.onclick=function(){ui.p1All=!ui.p1All; render();};});
+  on('aVoimaan',function(){ask('Onko kaikki hyväksytyt vaihdot laitettu voimaan ESPN:ssä?',{a:'a_voimaan'},'Kaikki vaihdot merkitty voimassa oleviksi.');});
+  on('aGoEspn',function(){var c=document.querySelectorAll('#admin .cp'); (c[c.length-1]||$('espn')).scrollIntoView({behavior:'smooth'});});
+  [].forEach.call(el.querySelectorAll('[data-kj]'),function(b){b.onclick=function(){act({a:'a_kuittaa',n:+b.getAttribute('data-kj')},'Merkitty kirjatuksi.','admin');};});
+  [].forEach.call(el.querySelectorAll('[data-hy]'),function(b){b.onclick=function(){act({a:'a_hyvaksy',n:+b.getAttribute('data-hy')},'Merkitty hyväksytyksi.','admin');};});
+  [].forEach.call(el.querySelectorAll('[data-espn]'),function(cb){cb.onchange=function(){act({a:'a_espn',n:+cb.getAttribute('data-espn'),done:cb.checked},null,'admin');};});
+  on('aStartBtn',function(){act({a:'a_kaynnista',vahvistus:$('aStart').value.trim()},'Ryöstö käynnistetty.','admin');});
+  on('aResetBtn',function(){act({a:'a_nollaa',vahvistus:$('aReset').value.trim()},'Tila nollattu.','admin');});
+  on('aOut',function(){adminPw=null; ss(ADMIN_KEY,null); ui.forAdmin=false; refresh();});
+}
+function focusMode(){
+  /* 1) oma valintavuoro: vain vuorokortti  2) oma ryöstö tehty, ESPN-kirjaus kuittaamatta: vain Oma ryöstö -kortti */
+  var p=phase(), myTurn=!!(S&&p==='ryosto'&&S.vuoro&&authed()&&me.tid===S.vuoro.tid);
+  var mk=S&&authed()&&(p==='ryosto'||p==='valmis')?S.picks.filter(function(k){return k.robber===me.tid&&!k.skip&&!k.kirjattu;})[0]:null;
+  var mode=myTurn?'turn':mk?'kirjaus':'';
+  if(ui.focusMode!==mode){ui.focusMode=mode; ui.showAll=false; if(mode) setTimeout(function(){window.scrollTo(0,0);},0);}
+  document.body.classList.toggle('focus',mode==='turn'&&!ui.showAll);
+  document.body.classList.toggle('focus2',mode==='kirjaus'&&!ui.showAll);
+  var t=$('focusToggle'); if(!t) return;
+  t.hidden=!mode;
+  t.textContent=ui.showAll?(mode==='kirjaus'?'Piilota muu sisältö':'Piilota ryöstön tilanne'):(mode==='kirjaus'?'Näytä muu sisältö':'Näytä ryöstön tilanne');
+}
+/* admin-näkymä omana sivunaan: välilehdet + pyyhkäisy (mobiili) */
+var VIEW_KEY='juti-ryosto-view';
+function setView(v,dir){
+  if(v==='admin'&&!(S&&S.admin)) v='main';
+  var b=document.body; if(b.getAttribute('data-view')===v) return;
+  b.setAttribute('data-view',v); ss(VIEW_KEY,v);
+  var el=$(v==='admin'?'viewAdmin':'viewMain');
+  el.classList.remove('in-l','in-r'); void el.offsetWidth; if(dir) el.classList.add(dir<0?'in-l':'in-r');
+  [].forEach.call(document.querySelectorAll('#vtabs button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-view')===v));});
+  window.scrollTo(0,0);
+}
+function placeViews(){
+  var adm=!!(LIVE&&S&&S.admin), a=$('admin');
+  if(adm&&a.parentNode!==$('viewAdmin')) $('viewAdmin').appendChild(a);
+  if(!adm&&a.parentNode!==$('viewMain')) $('viewMain').insertBefore(a,$('espn'));
+  $('vtabs').hidden=!adm;
+  if(adm&&!ss('juti-ryosto-vhint')){$('vhint').hidden=false;} else $('vhint').hidden=true;
+  if(!adm) document.body.setAttribute('data-view','main');
+  else if(!document.body.getAttribute('data-view')) setView(ss(VIEW_KEY)||'main');
+  var n=adm?adminStatus().open:0; $('vtabCnt').textContent=n?' '+n:''; $('vtabCnt').className=n?'vcnt':'';
+  var cv=document.body.getAttribute('data-view')||'main';
+  [].forEach.call(document.querySelectorAll('#vtabs button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-view')===cv));});
+}
+(function(){
+  var sx=0, sy=0, st=0, ok=false;
+  function blocked(t){for(var n=t;n&&n!==document.body;n=n.parentNode){
+      if(/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) return true;
+      if(n.scrollWidth>n.clientWidth+2){var ox=getComputedStyle(n).overflowX; if(ox==='auto'||ox==='scroll') return true;}}
+    return false;}
+  document.addEventListener('touchstart',function(e){ok=e.touches.length===1&&!!(S&&S.admin)&&!blocked(e.target);
+    if(ok){sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now();}},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok) return; ok=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||Date.now()-st>800) return;
+    var v=document.body.getAttribute('data-view')||'main';
+    if(dx<0&&v==='main'){setView('admin',-1); ss('juti-ryosto-vhint','1');}
+    else if(dx>0&&v==='admin'){setView('main',1); ss('juti-ryosto-vhint','1');}
+  },{passive:true});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#vtabs [data-view]'); if(b){var v=b.getAttribute('data-view'); setView(v,v==='admin'?-1:1);}});
+})();
+function adminAlert(){
+  var b=$('adminAlert'); if(!b) return;
+  if(!(LIVE&&S&&S.admin)){b.hidden=true; return;}
+  var n=adminStatus().open; b.hidden=!n;
+  if(n) b.innerHTML="⚠ Admin: "+n+" avoin"+(n>1?'ta toimenpidettä':' toimenpide')+" <button type='button' class='linkbtn' id='goAdmin'>Näytä</button>";
+  if($('goAdmin')) $('goAdmin').onclick=function(){setView('admin',-1); window.scrollTo(0,0);};
+}
+function render(){
+  if(!D) return;
+  focusMode();
+  placeViews();
+  adminAlert(); renderHero(); renderMe(); renderJourney(); renderProtect(); renderTurn(); renderAdmin(); renderEspn(); renderFeed(); renderOrder(); renderTeams();
+  /* vuoro vaihtui: nollaa keskeneräinen valinta */
+  var key=S&&S.vuoro?S.vuoro.n+S.vuoro.vaihe:-1;
+  if(render.k!==undefined&&render.k!==key){resetPick(); render.k=key; renderTurn(); return;}
+  render.k=key;
+}
+
+/* ---------- käynnistys ---------- */
+$('focusToggle').onclick=function(){ui.showAll=!ui.showAll; render();};
+$('adminBtn').onclick=function(){
+  if(!LIVE) return;
+  if(S&&S.admin){$('admin').scrollIntoView({behavior:'smooth'}); return;}
+  ui.adminForm=true; render(); var f=$('aPw'); if(f){f.focus(); $('admin').scrollIntoView({behavior:'smooth'});}
+};
+adminPw=ss(ADMIN_KEY);
+(function(){var t=ls(TEAM_KEY); if(t){me.tid=+t; try{var s=JSON.parse(ls(PIN_KEY)||'null'); if(s&&s.tid===+t) me.pin=s.pin;}catch(e){}}})();
+$('preview').hidden=LIVE;
+if(GAS){$('testi').hidden=false; [].forEach.call(document.querySelectorAll('.back'),function(a){a.hidden=true;});}
+(LIVE?refresh():loadData().then(render)).then(function(){
+  if(location.hash==='#saannot') $('rulesBox').open=true;
+  schedule();
+  tickT=setInterval(tick,1000);
+}).catch(function(e){$('neterr').hidden=false; $('neterr').textContent='Sivun lataus epäonnistui: '+(e.message||e);});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&LIVE){refresh().then(schedule);}});
+window.addEventListener('storage',function(e){if(e.key===TEAM_KEY) render();});
+})();
+</script>
+</body>
+</html>
