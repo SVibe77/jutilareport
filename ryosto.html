@@ -411,6 +411,8 @@ function schedule(){
   clearTimeout(pollT);
   var ph=phase(), vis=document.visibilityState!=='hidden';
   var ms=ph==='ryosto'?(vis?4000:15000):ph==='valmis'?60000:(vis?20000:60000);
+  /* viimeiset 2 min ennen suojausten lukitusta tai ryöstön alkua: tiheämpi päivitys */
+  if(S&&S.ajat&&vis&&(ph==='suojaus'||ph==='julkaistu')){var tl=Date.parse(ph==='suojaus'?S.ajat.suojaus:S.ajat.alku)-now(); if(tl<120000&&tl>-60000) ms=4000;}
   pollT=setTimeout(function(){refresh().then(schedule);},ms);
 }
 function act(body,okMsg,box,onOk){
@@ -457,7 +459,10 @@ function tick(){
   else if(p==='ryosto'&&S&&S.vuoro){target=Date.parse(S.vuoro.loppu); label='Vuorossa '+tn(S.vuoro.tid)+' ('+(S.vuoro.n+1)+'/'+D.teams.length+')';}
   if(!target){c.hidden=true; return;}
   var ms=target-now(); c.hidden=false;
-  if(ms<=0){c.innerHTML="<span class='l'>"+esc(label)+"</span><b>"+(p==='ryosto'?'Aika loppui':'00:00')+"</b>"; return;}
+  if(ms<=0){
+    /* aikaraja täyttyi (suojausten lukitus, ryöstön alku, vuoroaika): haetaan tila heti eikä vasta seuraavalla kierroksella */
+    if(LIVE&&tick.fired!==target){tick.fired=target; setTimeout(function(){refresh().then(schedule);},1500);}
+    c.innerHTML="<span class='l'>"+esc(label)+"</span><b>"+(p==='ryosto'?'Aika loppui':'00:00')+"</b>"; return;}
   var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
   var parts=d?[[d,'pv'],[h,'h'],[m,'min']]:h?[[h,'h'],[pad(m),'min'],[pad(x),'s']]:[[pad(m),'min'],[pad(x),'s']];
   c.innerHTML="<span class='l'>"+esc(label)+"</span>"+parts.map(function(q){return "<b>"+q[0]+"</b><small>"+q[1]+"</small>";}).join('');
